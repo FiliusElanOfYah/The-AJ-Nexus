@@ -102,6 +102,22 @@ export default function Index() {
   const openTopLink = () => handlePress('https://banned.video/', 'top');
   const openBottomLink = () => handlePress('https://thealexjonesstore.com/madmaxworld', 'bottom');
 
+  const shareApp = async () => {
+    if (Platform.OS !== 'web') {
+      await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    }
+    
+    try {
+      await Share.share({
+        message: 'Check out The AJ App - Official portal to InfoWars content and The Alex Jones Store! 🔥',
+        title: 'The AJ App - Truth Above Polls',
+        url: 'https://thealexjonesstore.com/madmaxworld', // Your affiliate link
+      });
+    } catch (error) {
+      console.log('Share failed:', error);
+    }
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="light-content" backgroundColor="#0a1a47" />
