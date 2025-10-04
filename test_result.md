@@ -141,6 +141,18 @@ backend:
           agent: "testing"
           comment: "POST /api/track-click with link_type 'alex_jones_store' tested successfully. Proper UUID generation, timestamp formatting, and data persistence. All request fields correctly saved and returned."
 
+  - task: "Click Tracking for infowars_store"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "POST /api/track-click with link_type 'infowars_store' tested successfully. New third link type working correctly with proper UUID generation, timestamp formatting, and data persistence. Backend updated to support this new link type."
+
   - task: "Analytics with Separate Tracking"
     implemented: true
     working: true
