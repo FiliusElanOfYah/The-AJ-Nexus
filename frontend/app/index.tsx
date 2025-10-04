@@ -580,3 +580,11 @@ const styles = StyleSheet.create({
     fontFamily: Platform.OS === 'ios' ? 'Times New Roman' : 'serif',
   },
 });
+
+export default function Index() {
+  return (
+    <ActionSheetProvider>
+      <MainContent />
+    </ActionSheetProvider>
+  );
+}
