@@ -152,6 +152,9 @@ function MainContent() {
   };
 
   const showLinkContextMenu = async (linkType: 'banned_video' | 'alex_jones_store' | 'infowars_store') => {
+    console.log('showLinkContextMenu called with linkType:', linkType);
+    console.log('Platform.OS:', Platform.OS);
+    
     if (Platform.OS !== 'web') {
       await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     }
