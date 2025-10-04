@@ -38,6 +38,7 @@ class InfoWarsPortalTester:
             "health_check": {"passed": False, "details": ""},
             "click_tracking_banned_video": {"passed": False, "details": ""},
             "click_tracking_alex_jones_store": {"passed": False, "details": ""},
+            "click_tracking_infowars_store": {"passed": False, "details": ""},
             "analytics": {"passed": False, "details": ""},
             "database_persistence": {"passed": False, "details": ""},
             "performance": {"passed": False, "details": ""},
