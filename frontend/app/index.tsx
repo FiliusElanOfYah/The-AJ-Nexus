@@ -76,25 +76,11 @@ export default function Index() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor="#1e3a8a" />
+      <StatusBar barStyle="light-content" backgroundColor="#0f1f4d" />
       
-      <Animated.View style={[styles.content, { opacity: fadeAnim }]}>
-        {/* Background Pattern */}
-        <View style={styles.backgroundPattern} />
-
+      <View style={styles.content}>
         {/* Top Section - Truth Above Polls - 2/5 down (40%) */}
-        <Animated.View 
-          style={[
-            styles.sectionContainer, 
-            { 
-              top: height * 0.12,
-              transform: [
-                { translateY: slideTop },
-                { scale: pulseTop }
-              ]
-            }
-          ]}
-        >
+        <View style={[styles.sectionContainer, { top: height * 0.12 }]}>
           <Text style={styles.headerText}>TRUTH ABOVE POLLS</Text>
           <TouchableOpacity 
             style={[
@@ -112,31 +98,20 @@ export default function Index() {
             />
             {isRedirectingTop && (
               <View style={styles.loadingOverlay}>
-                <Animated.View style={styles.loadingDot} />
+                <View style={styles.loadingDot} />
                 <Text style={styles.loadingText}>Opening banned.video...</Text>
               </View>
             )}
           </TouchableOpacity>
-        </Animated.View>
+        </View>
 
         {/* Bottom Section - Nutritional Wholes - 4/5 down (80%) */}
-        <Animated.View 
-          style={[
-            styles.sectionContainer, 
-            { 
-              top: height * 0.55,
-              transform: [
-                { translateY: slideBottom },
-                { scale: pulseBottom }
-              ]
-            }
-          ]}
-        >
+        <View style={[styles.sectionContainer, { top: height * 0.55 }]}>
           <Text style={styles.headerText}>NUTRITIONAL WHOLES</Text>
           <TouchableOpacity 
             style={[
-              styles.logoContainer,
-              isRedirectingBottom && styles.logoContainerActive
+              styles.logoContainerBottom,
+              isRedirectingBottom && styles.logoContainerBottomActive
             ]}
             onPress={openBottomLink}
             activeOpacity={0.7}
@@ -148,21 +123,14 @@ export default function Index() {
               resizeMode="contain"
             />
             {isRedirectingBottom && (
-              <View style={styles.loadingOverlay}>
-                <Animated.View style={styles.loadingDot} />
+              <View style={styles.loadingOverlayBottom}>
+                <View style={styles.loadingDot} />
                 <Text style={styles.loadingText}>Opening store...</Text>
               </View>
             )}
           </TouchableOpacity>
-        </Animated.View>
-
-        {/* Footer Info */}
-        <View style={styles.footerContainer}>
-          <Text style={styles.footerText}>InfoWars Portal</Text>
-          <Text style={styles.footerSubtext}>Tomorrow's News Today</Text>
-          <Text style={styles.footerQuote}>"WE ARE NOT DESCENDED FROM FEARFUL MEN"</Text>
         </View>
-      </Animated.View>
+      </View>
     </SafeAreaView>
   );
 }
