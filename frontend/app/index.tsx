@@ -138,20 +138,11 @@ export default function Index() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#1e3a8a', // Navy Blue
+    backgroundColor: '#0f1f4d', // Deeper, Darker Navy Blue
   },
   content: {
     flex: 1,
     position: 'relative',
-  },
-  backgroundPattern: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    background: 'linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #1e3a8a 100%)',
-    opacity: 0.1,
   },
   sectionContainer: {
     position: 'absolute',
@@ -163,30 +154,48 @@ const styles = StyleSheet.create({
   headerText: {
     fontSize: width > 768 ? 32 : 24,
     fontWeight: '900',
-    color: '#8B0000', // Dark Crimson Red
+    color: '#660000', // Darker, More Electric Red
     letterSpacing: 3,
     textAlign: 'center',
     marginBottom: 24,
-    textShadowColor: 'rgba(139, 0, 0, 0.5)',
+    textShadowColor: 'rgba(102, 0, 0, 0.6)',
     textShadowOffset: { width: 0, height: 2 },
-    textShadowRadius: 6,
+    textShadowRadius: 8,
   },
   logoContainer: {
     backgroundColor: 'rgba(255, 255, 255, 0.08)',
     borderRadius: 24,
     padding: 24,
     borderWidth: 3,
-    borderColor: '#8B0000',
-    shadowColor: '#8B0000',
+    borderColor: '#660000', // Darker, More Electric Red
+    shadowColor: '#660000',
     shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.4,
     shadowRadius: 12,
     elevation: 12,
     position: 'relative',
-    backdropFilter: 'blur(10px)',
   },
   logoContainerActive: {
-    borderColor: '#DC143C',
+    borderColor: '#990000', // Even more electric when active
+    shadowOpacity: 0.6,
+    shadowRadius: 16,
+  },
+  logoContainerBottom: {
+    backgroundColor: '#000000', // Jet Black Background
+    borderRadius: 24,
+    padding: 24,
+    borderWidth: 3,
+    borderColor: '#660000', // Darker, More Electric Red
+    shadowColor: '#660000',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.4,
+    shadowRadius: 12,
+    elevation: 12,
+    position: 'relative',
+  },
+  logoContainerBottomActive: {
+    borderColor: '#990000', // Even more electric when active
+    backgroundColor: '#000000', // Keep jet black
     shadowOpacity: 0.6,
     shadowRadius: 16,
   },
@@ -200,11 +209,21 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: 'rgba(139, 0, 0, 0.9)',
+    backgroundColor: 'rgba(102, 0, 0, 0.9)',
     borderRadius: 21,
     justifyContent: 'center',
     alignItems: 'center',
-    backdropFilter: 'blur(5px)',
+  },
+  loadingOverlayBottom: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: 'rgba(102, 0, 0, 0.9)',
+    borderRadius: 21,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   loadingDot: {
     width: 12,
@@ -218,35 +237,5 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
     letterSpacing: 1,
-  },
-  footerContainer: {
-    position: 'absolute',
-    bottom: 40,
-    left: 0,
-    right: 0,
-    alignItems: 'center',
-    paddingHorizontal: 20,
-  },
-  footerText: {
-    fontSize: 18,
-    color: '#8B0000',
-    fontWeight: '800',
-    letterSpacing: 2,
-    marginBottom: 4,
-  },
-  footerSubtext: {
-    fontSize: 14,
-    color: '#B0C4DE', // Light Steel Blue
-    fontWeight: '500',
-    letterSpacing: 1,
-    marginBottom: 8,
-  },
-  footerQuote: {
-    fontSize: 10,
-    color: '#8B0000',
-    fontWeight: '600',
-    letterSpacing: 0.5,
-    textAlign: 'center',
-    opacity: 0.8,
   },
 });
