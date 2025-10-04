@@ -151,6 +151,15 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontWeight: '600',
   },
+  tagline: {
+    fontSize: 12,
+    color: '#ccc',
+    marginTop: 8,
+    textAlign: 'center',
+    fontWeight: '400',
+    fontStyle: 'italic',
+    letterSpacing: 1,
+  },
   statusContainer: {
     alignItems: 'center',
     marginBottom: 40,
