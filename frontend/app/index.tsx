@@ -12,7 +12,6 @@ import {
   Platform,
   Share,
   ActionSheetIOS,
-  Clipboard,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as WebBrowser from 'expo-web-browser';
