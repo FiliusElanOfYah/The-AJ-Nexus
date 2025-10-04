@@ -208,11 +208,11 @@ const styles = StyleSheet.create({
     elevation: 10,
   },
 
-  // BOTTOM T-SHAPED SECTION - Positioned for equal X spacing
+  // BOTTOM SECTION - Purple X spacing from top logo
   bottomSection: {
     position: 'absolute',
-    // X2: Calculate position so there's equal space between bottom of top logo and top of bottom header
-    top: EQUAL_X_SPACING + HEADER_HEIGHT + BLACK_DOT_SPACING + LOGO_HEIGHT + EQUAL_X_SPACING,
+    // Purple X: Bottom of top logo + Purple X spacing = Top of bottom header
+    top: YELLOW_X_SPACING + 30 + GREEN_X_SPACING + 120 + PURPLE_X_SPACING, // Approximate calculation
     width: '100%',
     alignItems: 'center',
   },
