@@ -9,7 +9,7 @@
     "userInterfaceStyle": "dark",
     "description": "THE AJ NEXUS - Your ultimate portal to the InfoWars universe. Three powerful links: Truth Above Polls (banned.video), Nutritional Wholes (Alex Jones Store), and direct InfoWars Store access. The nexus where truth, nutrition, and freedom converge!\n\nGod bless, good hunting, &\nGodspeed!!!\n\nSincerely,\n\n~/\\/\\/~",
     "splash": {
-      "image": "./assets/images/madmax-logo.jpg",
+      "image": "./assets/images/react-logo@3x.png",
       "resizeMode": "contain",
       "backgroundColor": "#0a1a47"
     },
