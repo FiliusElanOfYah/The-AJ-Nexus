@@ -105,7 +105,7 @@ export default function Index() {
       }
     }
     
-    setLoading(false);
+    if (setLoading) setLoading(false);
   };
 
   const openTopLink = () => handlePress('https://banned.video/', 'top');
