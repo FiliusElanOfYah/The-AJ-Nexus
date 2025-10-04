@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -9,7 +9,6 @@ import {
   Alert,
   Image,
   Dimensions,
-  Animated,
   Platform,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -21,56 +20,6 @@ const { height, width } = Dimensions.get('window');
 export default function Index() {
   const [isRedirectingTop, setIsRedirectingTop] = useState(false);
   const [isRedirectingBottom, setIsRedirectingBottom] = useState(false);
-  
-  // Animations
-  const [fadeAnim] = useState(new Animated.Value(0));
-  const [slideTop] = useState(new Animated.Value(-50));
-  const [slideBottom] = useState(new Animated.Value(50));
-  const [pulseTop] = useState(new Animated.Value(1));
-  const [pulseBottom] = useState(new Animated.Value(1));
-
-  useEffect(() => {
-    // Initial entrance animations
-    Animated.parallel([
-      Animated.timing(fadeAnim, {
-        toValue: 1,
-        duration: 1200,
-        useNativeDriver: true,
-      }),
-      Animated.timing(slideTop, {
-        toValue: 0,
-        duration: 800,
-        useNativeDriver: true,
-      }),
-      Animated.timing(slideBottom, {
-        toValue: 0,
-        duration: 800,
-        delay: 200,
-        useNativeDriver: true,
-      }),
-    ]).start();
-
-    // Subtle pulsing effect for logos
-    const createPulse = (animValue: Animated.Value) => {
-      return Animated.loop(
-        Animated.sequence([
-          Animated.timing(animValue, {
-            toValue: 1.05,
-            duration: 2000,
-            useNativeDriver: true,
-          }),
-          Animated.timing(animValue, {
-            toValue: 1,
-            duration: 2000,
-            useNativeDriver: true,
-          }),
-        ])
-      );
-    };
-
-    createPulse(pulseTop).start();
-    setTimeout(() => createPulse(pulseBottom).start(), 1000);
-  }, []);
 
   const handlePress = async (url: string, linkType: 'top' | 'bottom') => {
     // Haptic feedback
