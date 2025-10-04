@@ -124,6 +124,17 @@ export default function Index() {
       <StatusBar barStyle="light-content" backgroundColor="#0a1a47" />
       
       <View style={styles.content}>
+        {/* Status Indicators */}
+        <View style={styles.statusIndicators}>
+          {/* Connection Status Dot - Top Left */}
+          <View style={[styles.connectionDot, { backgroundColor: isConnected ? '#00ff00' : '#ff4444' }]} />
+          
+          {/* Share Button - Top Right */}
+          <TouchableOpacity style={styles.shareButton} onPress={shareApp} activeOpacity={0.7}>
+            <Ionicons name="share-outline" size={20} color="#CC0000" />
+          </TouchableOpacity>
+        </View>
+
         {/* Top T-Shaped Section - Self-Contained */}
         <View style={styles.topSection}>
           <TouchableOpacity 
