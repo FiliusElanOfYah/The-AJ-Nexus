@@ -248,7 +248,6 @@ export default function Index() {
               isRedirectingTop && styles.topTShapeActive
             ]}
             onPress={openTopLink}
-            onLongPress={() => showLinkContextMenu('banned_video')}
             activeOpacity={0.7}
             disabled={isRedirectingTop}
           >
