@@ -349,6 +349,7 @@ export default function Index() {
         <View style={styles.infowarsLinkSection}>
           <TouchableOpacity 
             onPress={() => handlePress('https://www.infowarsstore.com/', 'infowars_store')}
+            onLongPress={() => showLinkContextMenu('infowars_store')}
             activeOpacity={0.7}
           >
             <Text style={styles.infowarsLinkText}>infowarsstore.com</Text>
