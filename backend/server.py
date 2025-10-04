@@ -97,9 +97,11 @@ async def get_affiliate_analytics():
             "clicks_7d": weekly_clicks,
             "banned_video_clicks": banned_video_clicks,
             "alex_jones_store_clicks": alex_jones_store_clicks,
+            "infowars_store_clicks": infowars_store_clicks,
             "links": {
                 "truth_above_polls": "banned.video",
-                "nutritional_wholes": "thealexjonesstore.com/madmaxworld"
+                "nutritional_wholes": "thealexjonesstore.com/madmaxworld",
+                "infowars_store": "infowarsstore.com"
             }
         }
     except Exception as e:
