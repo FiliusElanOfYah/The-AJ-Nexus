@@ -234,15 +234,6 @@ export default function Index() {
           {/* Connection Status Dot - Top Left */}
           <View style={[styles.connectionDot, { backgroundColor: isConnected ? '#00ff00' : '#ff4444' }]} />
           
-          {/* Test Context Menu Button */}
-          <TouchableOpacity 
-            style={styles.testButton} 
-            onPress={() => Alert.alert('Test', 'Button works!')}
-            activeOpacity={0.7}
-          >
-            <Ionicons name="ellipsis-vertical" size={16} color="#CC0000" />
-          </TouchableOpacity>
-          
           {/* Share Button - Top Right */}
           <TouchableOpacity style={styles.shareButton} onPress={shareApp} activeOpacity={0.7}>
             <Ionicons name="share-outline" size={20} color="#CC0000" />
