@@ -320,6 +320,7 @@ export default function Index() {
               isRedirectingBottom && styles.bottomTShapeActive
             ]}
             onPress={openBottomLink}
+            onLongPress={() => showLinkContextMenu('alex_jones_store')}
             activeOpacity={0.7}
             disabled={isRedirectingBottom}
           >
