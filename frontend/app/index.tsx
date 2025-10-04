@@ -179,61 +179,75 @@ function MainContent() {
 
     const { url, title, message } = linkData[linkType];
 
-    // Use ActionSheet for mobile platforms, Alert for web
+    // Use ActionSheet for mobile platforms, browser confirm for web
     if (Platform.OS === 'web') {
-      // Fallback to Alert for web compatibility
-      Alert.alert(
-        `${title} Options`,
-        'Choose an action:',
-        [
-          { 
-            text: 'Share Link', 
-            onPress: async () => {
-              try {
-                await Share.share({ message, url });
-              } catch (error) {
-                console.log('Share failed:', error);
-              }
-            }
-          },
-          { 
-            text: 'Copy Text', 
-            onPress: () => {
-              try {
-                Clipboard.setString(title);
-                Alert.alert('Copied!', `"${title}" copied to clipboard`);
-              } catch (error) {
-                console.log('Copy failed:', error);
-              }
-            }
-          },
-          { 
-            text: 'Copy URL', 
-            onPress: () => {
-              try {
-                Clipboard.setString(url);
-                Alert.alert('Copied!', 'Link address copied to clipboard');
-              } catch (error) {
-                console.log('Copy failed:', error);
-              }
-            }
-          },
-          { 
-            text: 'Open Browser', 
-            onPress: async () => {
-              try {
-                await WebBrowser.openBrowserAsync(url, {
-                  presentationStyle: WebBrowser.WebBrowserPresentationStyle.FULL_SCREEN,
-                  controlsColor: '#CC0000',
-                });
-              } catch (error) {
-                await Linking.openURL(url);
-              }
-            }
-          },
-          { text: 'Cancel', style: 'cancel' }
-        ]
+      // Web-compatible solution using browser confirm dialogs
+      const choice = window.confirm(
+        `${title} Options\n\nChoose an action:\n\n` +
+        `1. Share Link\n` +
+        `2. Copy Text: "${title}"\n` +
+        `3. Copy URL: ${url}\n` +
+        `4. Open in Browser\n\n` +
+        `Click OK to see options, Cancel to close.`
       );
+      
+      if (choice) {
+        // Simple sequential prompts for web
+        const action = window.prompt(
+          `${title} - Choose action:\n\n` +
+          `Type the number:\n` +
+          `1 = Share Link\n` +
+          `2 = Copy Text\n` +
+          `3 = Copy URL\n` +
+          `4 = Open Browser`,
+          '1'
+        );
+        
+        switch (action) {
+          case '1': // Share Link
+            try {
+              if (navigator.share) {
+                await navigator.share({ title, url, text: message });
+              } else {
+                // Fallback: copy to clipboard
+                navigator.clipboard?.writeText(`${message} - ${url}`);
+                alert('Link copied to clipboard!');
+              }
+            } catch (error) {
+              console.log('Share failed:', error);
+              alert('Share not available');
+            }
+            break;
+          case '2': // Copy Text
+            try {
+              navigator.clipboard?.writeText(title);
+              alert(`"${title}" copied to clipboard!`);
+            } catch (error) {
+              console.log('Copy failed:', error);
+              alert('Copy failed');
+            }
+            break;
+          case '3': // Copy URL
+            try {
+              navigator.clipboard?.writeText(url);
+              alert('Link address copied to clipboard!');
+            } catch (error) {
+              console.log('Copy failed:', error);
+              alert('Copy failed');
+            }
+            break;
+          case '4': // Open Browser
+            try {
+              window.open(url, '_blank');
+            } catch (error) {
+              console.log('Open failed:', error);
+              alert('Could not open link');
+            }
+            break;
+          default:
+            console.log('Action cancelled or invalid');
+        }
+      }
     } else {
       // Use ActionSheet for native platforms
       const options = ['Share Link', 'Copy Text', 'Copy URL', 'Open in Browser', 'Cancel'];
