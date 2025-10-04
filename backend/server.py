@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -6,10 +6,9 @@ import os
 import logging
 from pathlib import Path
 from pydantic import BaseModel, Field
-from typing import List
+from typing import List, Optional
 import uuid
 from datetime import datetime
-
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -20,13 +19,24 @@ client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
 # Create the main app without a prefix
-app = FastAPI()
+app = FastAPI(title="Mad Max World Affiliate Portal API", version="1.0.0")
 
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
 
-
 # Define Models
+class AffiliateClick(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    user_agent: Optional[str] = None
+    ip_address: Optional[str] = None
+    timestamp: datetime = Field(default_factory=datetime.utcnow)
+    referrer: Optional[str] = None
+
+class AffiliateClickCreate(BaseModel):
+    user_agent: Optional[str] = None
+    ip_address: Optional[str] = None
+    referrer: Optional[str] = None
+
 class StatusCheck(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     client_name: str
@@ -35,10 +45,57 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
-# Add your routes to the router instead of directly to app
+# Affiliate tracking endpoints
+@api_router.post("/track-click", response_model=AffiliateClick)
+async def track_affiliate_click(click_data: AffiliateClickCreate):
+    """Track when someone clicks the affiliate link"""
+    try:
+        click_dict = click_data.dict()
+        click_obj = AffiliateClick(**click_dict)
+        await db.affiliate_clicks.insert_one(click_obj.dict())
+        return click_obj
+    except Exception as e:
+        logging.error(f"Error tracking affiliate click: {e}")
+        raise HTTPException(status_code=500, detail="Failed to track click")
+
+@api_router.get("/analytics", response_model=dict)
+async def get_affiliate_analytics():
+    """Get basic analytics for affiliate clicks"""
+    try:
+        # Count total clicks
+        total_clicks = await db.affiliate_clicks.count_documents({})
+        
+        # Get clicks from last 24 hours
+        from datetime import timedelta
+        yesterday = datetime.utcnow() - timedelta(days=1)
+        recent_clicks = await db.affiliate_clicks.count_documents({
+            "timestamp": {"$gte": yesterday}
+        })
+        
+        # Get clicks from last 7 days
+        last_week = datetime.utcnow() - timedelta(days=7)
+        weekly_clicks = await db.affiliate_clicks.count_documents({
+            "timestamp": {"$gte": last_week}
+        })
+        
+        return {
+            "total_clicks": total_clicks,
+            "clicks_24h": recent_clicks,
+            "clicks_7d": weekly_clicks,
+            "affiliate_link": "thealexjonesstore.com/madmaxworld"
+        }
+    except Exception as e:
+        logging.error(f"Error getting analytics: {e}")
+        raise HTTPException(status_code=500, detail="Failed to get analytics")
+
+# Original routes
 @api_router.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {
+        "message": "Mad Max World Affiliate Portal API",
+        "affiliate_link": "thealexjonesstore.com/madmaxworld",
+        "status": "operational"
+    }
 
 @api_router.post("/status", response_model=StatusCheck)
 async def create_status_check(input: StatusCheckCreate):
