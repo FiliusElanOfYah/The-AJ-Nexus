@@ -194,7 +194,10 @@ class InfoWarsPortalTester:
                         return False
                 
                 self.test_results["analytics"]["passed"] = True
-                self.test_results["analytics"]["details"] = f"Analytics working - Total: {data['total_clicks']}, Banned Video: {data['banned_video_clicks']}, Alex Jones Store: {data['alex_jones_store_clicks']}"
+                if has_infowars_tracking:
+                    self.test_results["analytics"]["details"] = f"Analytics working - Total: {data['total_clicks']}, Banned Video: {data['banned_video_clicks']}, Alex Jones Store: {data['alex_jones_store_clicks']}, InfoWars Store: {data['infowars_store_clicks']}"
+                else:
+                    self.test_results["analytics"]["details"] = f"Analytics working - Total: {data['total_clicks']}, Banned Video: {data['banned_video_clicks']}, Alex Jones Store: {data['alex_jones_store_clicks']} (Note: infowars_store_clicks not tracked yet)"
                 return True
             else:
                 self.test_results["analytics"]["details"] = f"HTTP {response.status_code}: {response.text}"
