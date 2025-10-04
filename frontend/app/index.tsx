@@ -415,6 +415,26 @@ const styles = StyleSheet.create({
     elevation: 10,
   },
 
+  // INFOWARS STORE LINK SECTION
+  infowarsLinkSection: {
+    position: 'absolute',
+    // 2/3 from bottom logo to window bottom (approximately 93% from top)
+    top: height * 0.93,
+    width: '100%',
+    alignItems: 'center',
+  },
+  infowarsLinkText: {
+    fontSize: width > 768 ? 28 : 22,
+    fontFamily: Platform.OS === 'ios' ? 'Times New Roman' : 'serif',
+    fontWeight: 'bold',
+    color: '#CC0000', // Same red as headers
+    letterSpacing: 3,
+    textAlign: 'center',
+    textShadowColor: 'rgba(204, 0, 0, 0.6)',
+    textShadowOffset: { width: 0, height: 2 },
+    textShadowRadius: 8,
+  },
+
   // SHARED STYLES
   logoImage: {
     width: width > 768 ? 240 : 200,
