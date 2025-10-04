@@ -175,7 +175,7 @@ class InfoWarsPortalTester:
                     return False
                 
                 # Check that all numeric fields are integers
-                numeric_fields = ["total_clicks", "clicks_24h", "clicks_7d", "banned_video_clicks", "alex_jones_store_clicks"]
+                numeric_fields = ["total_clicks", "clicks_24h", "clicks_7d", "banned_video_clicks", "alex_jones_store_clicks", "infowars_store_clicks"]
                 for field in numeric_fields:
                     if not isinstance(data[field], int) or data[field] < 0:
                         self.test_results["analytics"]["details"] = f"Invalid {field}: {data[field]} (should be non-negative integer)"
