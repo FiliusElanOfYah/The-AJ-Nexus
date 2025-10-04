@@ -439,10 +439,16 @@ const styles = StyleSheet.create({
   testButton: {
     backgroundColor: 'rgba(255, 255, 255, 0.1)',
     borderRadius: 15,
-    padding: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
     borderWidth: 1,
     borderColor: '#CC0000',
-    marginRight: 8,
+  },
+  testButtonText: {
+    color: '#CC0000',
+    fontSize: 12,
+    fontWeight: 'bold',
+    fontFamily: Platform.OS === 'ios' ? 'Times New Roman' : 'serif',
   },
   shareButton: {
     backgroundColor: 'rgba(255, 255, 255, 0.1)',
