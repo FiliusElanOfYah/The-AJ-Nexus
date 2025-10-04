@@ -375,6 +375,7 @@ class InfoWarsPortalTester:
             ("Health Check", self.test_health_check),
             ("Click Tracking (banned_video)", lambda: self.test_click_tracking("banned_video")),
             ("Click Tracking (alex_jones_store)", lambda: self.test_click_tracking("alex_jones_store")),
+            ("Click Tracking (infowars_store)", lambda: self.test_click_tracking("infowars_store")),
             ("Analytics", self.test_analytics),
             ("Database Persistence", self.test_database_persistence),
             ("Performance", self.test_performance),
