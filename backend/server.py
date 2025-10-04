@@ -107,8 +107,11 @@ async def get_affiliate_analytics():
 @api_router.get("/")
 async def root():
     return {
-        "message": "Mad Max World Affiliate Portal API",
-        "affiliate_link": "thealexjonesstore.com/madmaxworld",
+        "message": "InfoWars Dual Tunnel Portal API",
+        "portals": {
+            "truth_above_polls": "banned.video",
+            "nutritional_wholes": "thealexjonesstore.com/madmaxworld"
+        },
         "status": "operational"
     }
 
