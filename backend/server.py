@@ -74,6 +74,9 @@ async def get_affiliate_analytics():
         alex_jones_store_clicks = await db.affiliate_clicks.count_documents({
             "link_type": "alex_jones_store"
         })
+        infowars_store_clicks = await db.affiliate_clicks.count_documents({
+            "link_type": "infowars_store"
+        })
         
         # Get clicks from last 24 hours
         from datetime import timedelta
