@@ -1,63 +1,53 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
   StyleSheet,
   TouchableOpacity,
-  ScrollView,
-  Dimensions,
   StatusBar,
-  Animated,
   Linking,
   Alert,
+  ActivityIndicator,
 } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import * as WebBrowser from 'expo-web-browser';
 
-const { width, height } = Dimensions.get('window');
-
 export default function Index() {
-  const [fadeAnim] = useState(new Animated.Value(0));
-  const [slideAnim] = useState(new Animated.Value(50));
+  const [isRedirecting, setIsRedirecting] = useState(false);
 
+  // Auto-redirect on app launch after 2 seconds
   useEffect(() => {
-    Animated.parallel([
-      Animated.timing(fadeAnim, {
-        toValue: 1,
-        duration: 1000,
-        useNativeDriver: true,
-      }),
-      Animated.timing(slideAnim, {
-        toValue: 0,
-        duration: 800,
-        useNativeDriver: true,
-      }),
-    ]).start();
+    const timer = setTimeout(() => {
+      openAffiliateLink();
+    }, 2000);
+
+    return () => clearTimeout(timer);
   }, []);
 
   const openAffiliateLink = async () => {
+    setIsRedirecting(true);
     const affiliateUrl = 'https://thealexjonesstore.com/madmaxworld';
     
     try {
-      // Try to open in web browser within the app
-      await WebBrowser.openBrowserAsync(affiliateUrl, {
-        presentationStyle: WebBrowser.WebBrowserPresentationStyle.FULL_SCREEN,
-        controlsColor: '#ff6b35',
-      });
+      // Open directly in system browser for better experience
+      await Linking.openURL(affiliateUrl);
     } catch (error) {
-      // Fallback to system browser
+      // Fallback to in-app browser
       try {
-        await Linking.openURL(affiliateUrl);
+        await WebBrowser.openBrowserAsync(affiliateUrl, {
+          presentationStyle: WebBrowser.WebBrowserPresentationStyle.FULL_SCREEN,
+          controlsColor: '#ff6b35',
+        });
       } catch (fallbackError) {
         Alert.alert(
-          'Unable to open link',
-          'Please visit thealexjonesstore.com/madmaxworld manually',
+          'Redirect Available',
+          'Visit: thealexjonesstore.com/madmaxworld',
           [{ text: 'OK' }]
         );
       }
     }
+    setIsRedirecting(false);
   };
 
   return (
