@@ -190,7 +190,17 @@ backend:
           comment: "Error handling tested with invalid JSON, missing content-type, invalid endpoints, and invalid HTTP methods. 3/4 tests passed (75%), meeting production standards."
 
 frontend:
-  # No frontend testing requested
+  - task: "Context Menu Implementation for Long Press"
+    implemented: true
+    working: false  # Needs testing
+    file: "frontend/app/index.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: false
+          agent: "main"
+          comment: "Implemented long-press context menus for all three links using @expo/react-native-action-sheet with web fallback to Alert. Added onLongPress handlers to TouchableOpacity components and created platform-specific menu options (Share Link, Copy Text, Copy URL, Open in Browser, Cancel). Needs testing to verify functionality."
 
 metadata:
   created_by: "testing_agent"
