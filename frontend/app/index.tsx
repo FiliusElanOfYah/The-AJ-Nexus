@@ -55,7 +55,7 @@ export default function Index() {
       try {
         await WebBrowser.openBrowserAsync(url, {
           presentationStyle: WebBrowser.WebBrowserPresentationStyle.FULL_SCREEN,
-          controlsColor: '#8B0000',
+          controlsColor: '#CC0000',
           showTitle: true,
           enableBarCollapsing: true,
         });
@@ -76,26 +76,28 @@ export default function Index() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor="#0f1f4d" />
+      <StatusBar barStyle="light-content" backgroundColor="#0a1a47" />
       
       <View style={styles.content}>
-        {/* Top Section - Truth Above Polls - 2/5 down (40%) */}
-        <View style={[styles.sectionContainer, { top: height * 0.12 }]}>
-          <Text style={styles.headerText}>TRUTH ABOVE POLLS</Text>
+        {/* Top Chef's Hat Section - TRUTH ABOVE POLLS */}
+        <View style={styles.topSection}>
           <TouchableOpacity 
             style={[
-              styles.logoContainer,
-              isRedirectingTop && styles.logoContainerActive
+              styles.topClickableArea,
+              isRedirectingTop && styles.topClickableAreaActive
             ]}
             onPress={openTopLink}
             activeOpacity={0.7}
             disabled={isRedirectingTop}
           >
-            <Image 
-              source={require('../assets/images/infowars-logo.jpg')} 
-              style={styles.logoImage}
-              resizeMode="contain"
-            />
+            <Text style={styles.topHeaderText}>TRUTH ABOVE POLLS</Text>
+            <View style={styles.topLogoContainer}>
+              <Image 
+                source={require('../assets/images/infowars-logo.jpg')} 
+                style={styles.logoImage}
+                resizeMode="contain"
+              />
+            </View>
             {isRedirectingTop && (
               <View style={styles.loadingOverlay}>
                 <View style={styles.loadingDot} />
@@ -105,23 +107,25 @@ export default function Index() {
           </TouchableOpacity>
         </View>
 
-        {/* Bottom Section - Nutritional Wholes - 4/5 down (80%) */}
-        <View style={[styles.sectionContainer, { top: height * 0.55 }]}>
-          <Text style={styles.headerText}>NUTRITIONAL WHOLES</Text>
+        {/* Bottom T-Shaped Section - NUTRITIONAL WHOLES */}
+        <View style={styles.bottomSection}>
           <TouchableOpacity 
             style={[
-              styles.logoContainerBottom,
-              isRedirectingBottom && styles.logoContainerBottomActive
+              styles.bottomClickableArea,
+              isRedirectingBottom && styles.bottomClickableAreaActive
             ]}
             onPress={openBottomLink}
             activeOpacity={0.7}
             disabled={isRedirectingBottom}
           >
-            <Image 
-              source={require('../assets/images/vip-club-logo.png')} 
-              style={styles.logoImage}
-              resizeMode="contain"
-            />
+            <Text style={styles.bottomHeaderText}>NUTRITIONAL WHOLES</Text>
+            <View style={styles.bottomLogoContainer}>
+              <Image 
+                source={require('../assets/images/vip-club-logo.png')} 
+                style={styles.logoImage}
+                resizeMode="contain"
+              />
+            </View>
             {isRedirectingBottom && (
               <View style={styles.loadingOverlayBottom}>
                 <View style={styles.loadingDot} />
@@ -138,67 +142,102 @@ export default function Index() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0f1f4d', // Deeper, Darker Navy Blue
+    backgroundColor: '#0a1a47', // Darker but more electric blue
   },
   content: {
     flex: 1,
-    position: 'relative',
-  },
-  sectionContainer: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
+    justifyContent: 'space-evenly', // Even spacing between sections
     alignItems: 'center',
-    paddingHorizontal: 32,
+    paddingVertical: height * 0.08, // 8% padding top and bottom for even spacing
   },
-  headerText: {
-    fontSize: width > 768 ? 32 : 24,
-    fontWeight: '900',
-    color: '#660000', // Darker, More Electric Red
-    letterSpacing: 3,
+  
+  // TOP CHEF'S HAT SECTION
+  topSection: {
+    width: '100%',
+    alignItems: 'center',
+    flex: 1,
+    justifyContent: 'center',
+  },
+  topClickableArea: {
+    alignItems: 'center',
+    paddingHorizontal: 20,
+    paddingVertical: 20,
+    borderRadius: 20,
+    position: 'relative',
+    width: '90%', // Chef's hat width
+  },
+  topClickableAreaActive: {
+    backgroundColor: 'rgba(204, 0, 0, 0.1)',
+  },
+  topHeaderText: {
+    fontSize: width > 768 ? 32 : 26,
+    fontFamily: Platform.OS === 'ios' ? 'Times New Roman' : 'serif',
+    fontWeight: 'bold',
+    color: '#CC0000', // Lighter more electric red
+    letterSpacing: 4,
     textAlign: 'center',
-    marginBottom: 24,
-    textShadowColor: 'rgba(102, 0, 0, 0.6)',
+    marginBottom: 24, // Even spacing between header and logo
+    textShadowColor: 'rgba(204, 0, 0, 0.6)',
     textShadowOffset: { width: 0, height: 2 },
     textShadowRadius: 8,
   },
-  logoContainer: {
+  topLogoContainer: {
     backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    borderRadius: 24,
-    padding: 24,
-    borderWidth: 3,
-    borderColor: '#660000', // Darker, More Electric Red
-    shadowColor: '#660000',
-    shadowOffset: { width: 0, height: 8 },
+    borderRadius: 20,
+    padding: 20,
+    borderWidth: 2,
+    borderColor: '#CC0000',
+    shadowColor: '#CC0000',
+    shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.4,
-    shadowRadius: 12,
-    elevation: 12,
+    shadowRadius: 10,
+    elevation: 10,
+  },
+
+  // BOTTOM T-SHAPED SECTION
+  bottomSection: {
+    width: '100%',
+    alignItems: 'center',
+    flex: 1,
+    justifyContent: 'center',
+  },
+  bottomClickableArea: {
+    alignItems: 'center',
+    paddingHorizontal: 20,
+    paddingVertical: 20,
+    borderRadius: 20,
     position: 'relative',
+    width: '90%', // T-shape width
   },
-  logoContainerActive: {
-    borderColor: '#990000', // Even more electric when active
-    shadowOpacity: 0.6,
-    shadowRadius: 16,
+  bottomClickableAreaActive: {
+    backgroundColor: 'rgba(204, 0, 0, 0.1)',
   },
-  logoContainerBottom: {
-    backgroundColor: '#000000', // Jet Black Background
-    borderRadius: 24,
-    padding: 24,
-    borderWidth: 3,
-    borderColor: '#660000', // Darker, More Electric Red
-    shadowColor: '#660000',
-    shadowOffset: { width: 0, height: 8 },
+  bottomHeaderText: {
+    fontSize: width > 768 ? 32 : 26,
+    fontFamily: Platform.OS === 'ios' ? 'Times New Roman' : 'serif',
+    fontWeight: 'bold',
+    color: '#CC0000', // Lighter more electric red
+    letterSpacing: 4,
+    textAlign: 'center',
+    marginBottom: 24, // Even spacing between header and logo
+    textShadowColor: 'rgba(204, 0, 0, 0.6)',
+    textShadowOffset: { width: 0, height: 2 },
+    textShadowRadius: 8,
+  },
+  bottomLogoContainer: {
+    backgroundColor: '#000000', // Jet black background for VIP Club
+    borderRadius: 20,
+    padding: 20,
+    borderWidth: 2,
+    borderColor: '#CC0000',
+    shadowColor: '#CC0000',
+    shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.4,
-    shadowRadius: 12,
-    elevation: 12,
-    position: 'relative',
+    shadowRadius: 10,
+    elevation: 10,
   },
-  logoContainerBottomActive: {
-    borderColor: '#990000', // Even more electric when active
-    backgroundColor: '#000000', // Keep jet black
-    shadowOpacity: 0.6,
-    shadowRadius: 16,
-  },
+
+  // SHARED STYLES
   logoImage: {
     width: width > 768 ? 240 : 200,
     height: width > 768 ? 120 : 100,
@@ -209,8 +248,8 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: 'rgba(102, 0, 0, 0.9)',
-    borderRadius: 21,
+    backgroundColor: 'rgba(204, 0, 0, 0.9)',
+    borderRadius: 18,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -220,8 +259,8 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: 'rgba(102, 0, 0, 0.9)',
-    borderRadius: 21,
+    backgroundColor: 'rgba(204, 0, 0, 0.9)',
+    borderRadius: 18,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -237,5 +276,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
     letterSpacing: 1,
+    fontFamily: Platform.OS === 'ios' ? 'Times New Roman' : 'serif',
   },
 });
