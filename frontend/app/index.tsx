@@ -147,12 +147,11 @@ export default function Index() {
   );
 }
 
-// Mathematical spacing system - THREE EQUAL X DISTANCES
-const EQUAL_X_SPACING = height * 0.15; // The three equal X distances (larger for proper spacing)
-const BLACK_DOT_SPACING = 16; // Small equal spacing between headers and logos  
-const T_WIDTH = width * 0.85; // Same size for both T-shaped areas
-const LOGO_HEIGHT = 140; // Approximate height of logo containers
-const HEADER_HEIGHT = 40; // Approximate height of headers
+// PERFECT SPACING SYSTEM FROM YOUR SKETCH
+const YELLOW_X_SPACING = height * 0.12; // Yellow Xs - equal spacing top/bottom
+const PURPLE_X_SPACING = YELLOW_X_SPACING; // Purple X - same as yellow (middle spacing)
+const GREEN_X_SPACING = 20; // Green Xs - small space between header and logo
+const T_WIDTH = width * 0.85; // Clickable area width
 
 const styles = StyleSheet.create({
   container: {
