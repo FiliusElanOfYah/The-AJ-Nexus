@@ -104,18 +104,41 @@ export default function Index() {
   const openBottomLink = () => handlePress('https://thealexjonesstore.com/madmaxworld', 'bottom');
 
   const shareApp = async () => {
+    // Haptic feedback for button press
     if (Platform.OS !== 'web') {
-      await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+      await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     }
     
     try {
-      await Share.share({
-        message: 'Check out The AJ App - Official portal to InfoWars content and The Alex Jones Store! 🔥',
+      const result = await Share.share({
+        message: 'Check out The AJ App! 🔥 Official portal to InfoWars & Alex Jones Store. Truth Above Polls! Download now: https://thealexjonesstore.com/madmaxworld',
         title: 'The AJ App - Truth Above Polls',
-        url: 'https://thealexjonesstore.com/madmaxworld', // Your affiliate link
+        ...(Platform.OS === 'ios' && {
+          url: 'https://thealexjonesstore.com/madmaxworld'
+        })
       });
+
+      if (result.action === Share.sharedAction) {
+        console.log('Successfully shared The AJ App!');
+      }
     } catch (error) {
-      console.log('Share failed:', error);
+      console.log('Share error:', error);
+      // Fallback for web or if share fails
+      Alert.alert(
+        'Share The AJ App',
+        'Copy this link to share: https://thealexjonesstore.com/madmaxworld',
+        [
+          { text: 'Cancel', style: 'cancel' },
+          { 
+            text: 'Copy Link', 
+            onPress: () => {
+              if (Platform.OS !== 'web' && navigator.clipboard) {
+                navigator.clipboard.writeText('https://thealexjonesstore.com/madmaxworld');
+              }
+            }
+          }
+        ]
+      );
     }
   };
 
