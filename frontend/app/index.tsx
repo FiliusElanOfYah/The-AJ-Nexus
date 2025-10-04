@@ -23,7 +23,8 @@ import { ActionSheetProvider, useActionSheet } from '@expo/react-native-action-s
 
 const { height, width } = Dimensions.get('window');
 
-export default function Index() {
+function MainContent() {
+  const { showActionSheetWithOptions } = useActionSheet();
   const [isRedirectingTop, setIsRedirectingTop] = useState(false);
   const [isRedirectingBottom, setIsRedirectingBottom] = useState(false);
   const [isConnected, setIsConnected] = useState(true);
