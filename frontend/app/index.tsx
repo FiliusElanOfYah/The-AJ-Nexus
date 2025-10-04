@@ -298,6 +298,15 @@ function MainContent() {
           {/* Connection Status Dot - Top Left */}
           <View style={[styles.connectionDot, { backgroundColor: isConnected ? '#00ff00' : '#ff4444' }]} />
           
+          {/* Test Context Menu Button - Middle */}
+          <TouchableOpacity 
+            style={styles.testButton} 
+            onPress={() => showLinkContextMenu('banned_video')}
+            activeOpacity={0.7}
+          >
+            <Text style={styles.testButtonText}>TEST</Text>
+          </TouchableOpacity>
+          
           {/* Share Button - Top Right */}
           <TouchableOpacity style={styles.shareButton} onPress={shareApp} activeOpacity={0.7}>
             <Ionicons name="share-outline" size={20} color="#CC0000" />
