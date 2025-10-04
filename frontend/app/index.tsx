@@ -139,6 +139,11 @@ export default function Index() {
   );
 }
 
+// Mathematical spacing system based on sketch
+const EQUAL_X_SPACING = height * 0.12; // The three equal X distances
+const BLACK_DOT_SPACING = 16; // Small equal spacing between headers and logos
+const T_WIDTH = width * 0.85; // Same size for both T-shaped areas
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -146,17 +151,16 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    justifyContent: 'space-evenly', // Even spacing between sections
     alignItems: 'center',
-    paddingVertical: height * 0.08, // 8% padding top and bottom for even spacing
+    justifyContent: 'flex-start',
   },
   
-  // TOP CHEF'S HAT SECTION
+  // TOP T-SHAPED SECTION (Chef's Hat)
   topSection: {
+    position: 'absolute',
+    top: EQUAL_X_SPACING, // First X distance from top of screen
     width: '100%',
     alignItems: 'center',
-    flex: 1,
-    justifyContent: 'center',
   },
   topClickableArea: {
     alignItems: 'center',
@@ -164,7 +168,7 @@ const styles = StyleSheet.create({
     paddingVertical: 20,
     borderRadius: 20,
     position: 'relative',
-    width: '90%', // Chef's hat width
+    width: T_WIDTH, // Same size as bottom T
   },
   topClickableAreaActive: {
     backgroundColor: 'rgba(204, 0, 0, 0.1)',
@@ -176,7 +180,7 @@ const styles = StyleSheet.create({
     color: '#CC0000', // Lighter more electric red
     letterSpacing: 4,
     textAlign: 'center',
-    marginBottom: 24, // Even spacing between header and logo
+    marginBottom: BLACK_DOT_SPACING, // First black dot spacing
     textShadowColor: 'rgba(204, 0, 0, 0.6)',
     textShadowOffset: { width: 0, height: 2 },
     textShadowRadius: 8,
@@ -196,10 +200,10 @@ const styles = StyleSheet.create({
 
   // BOTTOM T-SHAPED SECTION
   bottomSection: {
+    position: 'absolute',
+    top: height - EQUAL_X_SPACING - 200, // Third X distance from bottom (accounting for content height)
     width: '100%',
     alignItems: 'center',
-    flex: 1,
-    justifyContent: 'center',
   },
   bottomClickableArea: {
     alignItems: 'center',
@@ -207,7 +211,7 @@ const styles = StyleSheet.create({
     paddingVertical: 20,
     borderRadius: 20,
     position: 'relative',
-    width: '90%', // T-shape width
+    width: T_WIDTH, // Same size as top T
   },
   bottomClickableAreaActive: {
     backgroundColor: 'rgba(204, 0, 0, 0.1)',
@@ -219,7 +223,7 @@ const styles = StyleSheet.create({
     color: '#CC0000', // Lighter more electric red
     letterSpacing: 4,
     textAlign: 'center',
-    marginBottom: 24, // Even spacing between header and logo
+    marginBottom: BLACK_DOT_SPACING, // Second black dot spacing (equal to first)
     textShadowColor: 'rgba(204, 0, 0, 0.6)',
     textShadowOffset: { width: 0, height: 2 },
     textShadowRadius: 8,
