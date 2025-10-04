@@ -15,14 +15,22 @@ import * as WebBrowser from 'expo-web-browser';
 
 export default function Index() {
   const [isRedirecting, setIsRedirecting] = useState(false);
+  const [countdown, setCountdown] = useState(3);
 
-  // Auto-redirect on app launch after 2 seconds
+  // Auto-redirect countdown
   useEffect(() => {
-    const timer = setTimeout(() => {
-      openAffiliateLink();
-    }, 2000);
+    const timer = setInterval(() => {
+      setCountdown((prev) => {
+        if (prev <= 1) {
+          clearInterval(timer);
+          openAffiliateLink();
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
 
-    return () => clearTimeout(timer);
+    return () => clearInterval(timer);
   }, []);
 
   const openAffiliateLink = async () => {
@@ -69,10 +77,14 @@ export default function Index() {
               <ActivityIndicator size="large" color="#ff6b35" />
               <Text style={styles.redirectingText}>Redirecting to store...</Text>
             </View>
+          ) : countdown > 0 ? (
+            <View style={styles.countdownContainer}>
+              <Text style={styles.countdownText}>Redirecting in {countdown}...</Text>
+              <Text style={styles.orText}>OR TAP BUTTON BELOW</Text>
+            </View>
           ) : (
             <View style={styles.readyContainer}>
-              <Text style={styles.readyText}>Auto-redirecting in 2 seconds</Text>
-              <Text style={styles.orText}>OR</Text>
+              <Text style={styles.readyText}>Ready to visit the store</Text>
             </View>
           )}
         </View>
@@ -142,19 +154,27 @@ const styles = StyleSheet.create({
     marginTop: 16,
     fontWeight: '500',
   },
+  countdownContainer: {
+    alignItems: 'center',
+  },
+  countdownText: {
+    fontSize: 18,
+    color: '#fff',
+    marginBottom: 12,
+    fontWeight: '600',
+  },
+  orText: {
+    fontSize: 14,
+    color: '#999',
+    fontWeight: '500',
+  },
   readyContainer: {
     alignItems: 'center',
   },
   readyText: {
     fontSize: 16,
     color: '#ccc',
-    marginBottom: 16,
     textAlign: 'center',
-  },
-  orText: {
-    fontSize: 14,
-    color: '#999',
-    fontWeight: '600',
   },
   storeButton: {
     flexDirection: 'row',
@@ -166,7 +186,11 @@ const styles = StyleSheet.create({
     borderRadius: 25,
     marginBottom: 40,
     minWidth: 200,
-    boxShadow: '0 4px 15px rgba(255, 107, 53, 0.3)',
+    elevation: 8,
+    shadowColor: '#ff6b35',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
   },
   buttonText: {
     fontSize: 16,
