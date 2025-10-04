@@ -44,39 +44,57 @@ class InfoWarsPortalTester:
             "error_handling": {"passed": False, "details": ""}
         }
 
-def test_health_check():
-    """Test GET /api/ endpoint"""
-    print("\n🏥 Testing Health Check Endpoint...")
-    try:
-        response = requests.get(f"{API_BASE}/", timeout=10)
-        print(f"Status Code: {response.status_code}")
-        
-        if response.status_code == 200:
-            data = response.json()
-            print(f"Response: {json.dumps(data, indent=2)}")
+    def test_health_check(self):
+        """Test GET /api/ - should return InfoWars Dual Tunnel Portal info with both portal links"""
+        print("\n=== Testing Health Check Endpoint ===")
+        try:
+            response = self.session.get(f"{self.base_url}/")
+            print(f"Status Code: {response.status_code}")
+            print(f"Response: {response.text}")
             
-            # Verify expected fields
-            expected_fields = ["message", "affiliate_link", "status"]
-            missing_fields = [field for field in expected_fields if field not in data]
-            
-            if missing_fields:
-                print(f"❌ Missing fields: {missing_fields}")
-                return False
-            
-            if "Mad Max World" in data.get("message", ""):
-                print("✅ Health check passed - Mad Max World affiliate portal detected")
+            if response.status_code == 200:
+                data = response.json()
+                
+                # Check required fields
+                required_fields = ["message", "portals", "status"]
+                missing_fields = [field for field in required_fields if field not in data]
+                
+                if missing_fields:
+                    self.test_results["health_check"]["details"] = f"Missing fields: {missing_fields}"
+                    return False
+                
+                # Check message content
+                if "InfoWars Dual Tunnel Portal" not in data["message"]:
+                    self.test_results["health_check"]["details"] = f"Incorrect message: {data['message']}"
+                    return False
+                
+                # Check portal links
+                portals = data.get("portals", {})
+                expected_portals = {
+                    "truth_above_polls": "banned.video",
+                    "nutritional_wholes": "thealexjonesstore.com/madmaxworld"
+                }
+                
+                for key, expected_value in expected_portals.items():
+                    if portals.get(key) != expected_value:
+                        self.test_results["health_check"]["details"] = f"Portal {key} incorrect: expected {expected_value}, got {portals.get(key)}"
+                        return False
+                
+                # Check status
+                if data.get("status") != "operational":
+                    self.test_results["health_check"]["details"] = f"Status not operational: {data.get('status')}"
+                    return False
+                
+                self.test_results["health_check"]["passed"] = True
+                self.test_results["health_check"]["details"] = "Health check passed - InfoWars Dual Tunnel Portal with correct portal links"
                 return True
             else:
-                print(f"❌ Unexpected message: {data.get('message')}")
+                self.test_results["health_check"]["details"] = f"HTTP {response.status_code}: {response.text}"
                 return False
-        else:
-            print(f"❌ Health check failed with status {response.status_code}")
-            print(f"Response: {response.text}")
+                
+        except Exception as e:
+            self.test_results["health_check"]["details"] = f"Exception: {str(e)}"
             return False
-            
-    except requests.exceptions.RequestException as e:
-        print(f"❌ Health check failed with error: {e}")
-        return False
 
 def test_track_click():
     """Test POST /api/track-click endpoint"""
