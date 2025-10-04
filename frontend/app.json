@@ -22,10 +22,7 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#000000"
       },
-      "edgeToEdgeEnabled": true,
-      "statusBar": {
-        "backgroundColor": "#0a1a47"
-      }
+      "edgeToEdgeEnabled": true
     },
     "web": {
       "bundler": "metro",
