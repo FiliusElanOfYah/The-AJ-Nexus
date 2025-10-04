@@ -147,10 +147,12 @@ export default function Index() {
   );
 }
 
-// Mathematical spacing system based on sketch
-const EQUAL_X_SPACING = height * 0.12; // The three equal X distances
-const BLACK_DOT_SPACING = 16; // Small equal spacing between headers and logos
+// Mathematical spacing system - THREE EQUAL X DISTANCES
+const EQUAL_X_SPACING = height * 0.15; // The three equal X distances (larger for proper spacing)
+const BLACK_DOT_SPACING = 16; // Small equal spacing between headers and logos  
 const T_WIDTH = width * 0.85; // Same size for both T-shaped areas
+const LOGO_HEIGHT = 140; // Approximate height of logo containers
+const HEADER_HEIGHT = 40; // Approximate height of headers
 
 const styles = StyleSheet.create({
   container: {
