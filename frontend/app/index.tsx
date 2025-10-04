@@ -209,13 +209,13 @@ const styles = StyleSheet.create({
     elevation: 10,
   },
 
-  // BOTTOM T-SHAPED SECTION - Self-Contained
+  // BOTTOM T-SHAPED SECTION - Positioned for equal X spacing
   bottomSection: {
     position: 'absolute',
-    top: EQUAL_X_SPACING + (height - (3 * EQUAL_X_SPACING)) / 2 + EQUAL_X_SPACING, // After top T + middle X spacing
+    // X2: Calculate position so there's equal space between bottom of top logo and top of bottom header
+    top: EQUAL_X_SPACING + HEADER_HEIGHT + BLACK_DOT_SPACING + LOGO_HEIGHT + EQUAL_X_SPACING,
     width: '100%',
     alignItems: 'center',
-    height: (height - (3 * EQUAL_X_SPACING)) / 2, // Half the available space between X margins
   },
   bottomTShape: {
     alignItems: 'center',
@@ -224,7 +224,6 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     position: 'relative',
     width: T_WIDTH,
-    height: '100%', // Fill the allocated section
     justifyContent: 'flex-start', // Header at top, logo below
   },
   bottomTShapeActive: {
