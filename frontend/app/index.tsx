@@ -309,7 +309,8 @@ export default function Index() {
         {/* InfoWars Store Link - 2/3 from bottom logo to window bottom */}
         <View style={styles.infowarsLinkSection}>
           <TouchableOpacity 
-            onPress={() => handlePress('https://www.infowarsstore.com/', 'infowars_store')}
+            onPress={() => handlePress('https://www.infowarsstore.com/', 'bottom')}
+            onLongPress={() => showLinkContextMenu('infowars_store')}
             activeOpacity={0.7}
           >
             <Text style={styles.infowarsLinkText}>infowarsstore.com</Text>
