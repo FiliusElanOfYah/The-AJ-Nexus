@@ -72,7 +72,8 @@ export default function Index() {
             resizeMode="contain"
           />
           <Text style={styles.titleMain}>MAD MAX WORLD</Text>
-          <Text style={styles.subtitle}>Official Alex Jones Store Portal</Text>
+          <Text style={styles.subtitle}>Fearless Patriots Portal</Text>
+          <Text style={styles.tagline}>"WE ARE NOT DESCENDED FROM FEARFUL MEN"</Text>
         </View>
 
         {/* Redirect Status */}
