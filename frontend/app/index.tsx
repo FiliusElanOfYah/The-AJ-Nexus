@@ -216,11 +216,11 @@ const styles = StyleSheet.create({
     elevation: 10,
   },
 
-  // BOTTOM SECTION - Purple X spacing from top logo
+  // BOTTOM SECTION - Smart calculated positioning
   bottomSection: {
     position: 'absolute',
-    // Purple X: Bottom of top logo + Purple X spacing = Top of bottom header
-    top: YELLOW_X_SPACING + 30 + GREEN_X_SPACING + 120 + PURPLE_X_SPACING, // Approximate calculation
+    // Calculate: Yellow X + top content + Purple X spacing 
+    top: YELLOW_X_SPACING + ESTIMATED_HEADER_HEIGHT + GREEN_X_SPACING + ESTIMATED_LOGO_HEIGHT + ESTIMATED_PADDING + PURPLE_X_SPACING,
     width: '100%',
     alignItems: 'center',
   },
