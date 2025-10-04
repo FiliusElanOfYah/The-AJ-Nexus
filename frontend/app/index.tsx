@@ -211,11 +211,11 @@ const styles = StyleSheet.create({
     elevation: 10,
   },
 
-  // BOTTOM SECTION - Smart calculated positioning
+  // BOTTOM SECTION - Equal spacing positioning
   bottomSection: {
     position: 'absolute',
-    // Calculate: Yellow X + top content + Purple X spacing 
-    top: YELLOW_X_SPACING + ESTIMATED_HEADER_HEIGHT + GREEN_X_SPACING + ESTIMATED_LOGO_HEIGHT + ESTIMATED_PADDING + PURPLE_X_SPACING,
+    // Yellow X + top content + Purple X (all equal distances!)
+    top: YELLOW_X_SPACING + 35 + GREEN_X_SPACING + 140 + PURPLE_X_SPACING,
     width: '100%',
     alignItems: 'center',
   },
