@@ -52,108 +52,47 @@ export default function Index() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
+      <StatusBar barStyle="light-content" backgroundColor="#1a0808" />
       
-      <LinearGradient
-        colors={['#1a0808', '#330a0a', '#4d0f0f', '#1a0808']}
-        style={styles.backgroundGradient}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-      >
-        <ScrollView 
-          contentContainerStyle={styles.scrollContent}
-          showsVerticalScrollIndicator={false}
+      <View style={styles.content}>
+        {/* Main Logo/Branding */}
+        <View style={styles.logoContainer}>
+          <Ionicons name="storefront" size={80} color="#ff6b35" />
+          <Text style={styles.titleMain}>MAD MAX WORLD</Text>
+          <Text style={styles.subtitle}>Official Alex Jones Store Portal</Text>
+        </View>
+
+        {/* Redirect Status */}
+        <View style={styles.statusContainer}>
+          {isRedirecting ? (
+            <View style={styles.loadingContainer}>
+              <ActivityIndicator size="large" color="#ff6b35" />
+              <Text style={styles.redirectingText}>Redirecting to store...</Text>
+            </View>
+          ) : (
+            <View style={styles.readyContainer}>
+              <Text style={styles.readyText}>Auto-redirecting in 2 seconds</Text>
+              <Text style={styles.orText}>OR</Text>
+            </View>
+          )}
+        </View>
+
+        {/* Manual Button */}
+        <TouchableOpacity 
+          style={styles.storeButton}
+          onPress={openAffiliateLink}
+          activeOpacity={0.8}
         >
-          <Animated.View 
-            style={[
-              styles.heroSection,
-              {
-                opacity: fadeAnim,
-                transform: [{ translateY: slideAnim }],
-              },
-            ]}
-          >
-            {/* Mad Max World Branding */}
-            <View style={styles.brandingContainer}>
-              <Text style={styles.titleMain}>MAD MAX</Text>
-              <Text style={styles.titleSub}>WORLD</Text>
-              <View style={styles.dividerLine} />
-              <Text style={styles.tagline}>OFFICIAL AFFILIATE PORTAL</Text>
-            </View>
+          <Ionicons name="arrow-forward-circle" size={24} color="white" />
+          <Text style={styles.buttonText}>GO TO STORE NOW</Text>
+        </TouchableOpacity>
 
-            {/* Features Grid */}
-            <View style={styles.featuresGrid}>
-              <View style={styles.featureCard}>
-                <Ionicons name="storefront-outline" size={32} color="#ff6b35" />
-                <Text style={styles.featureTitle}>Official Store</Text>
-                <Text style={styles.featureDescription}>Authentic merchandise from The Alex Jones Store</Text>
-              </View>
-              
-              <View style={styles.featureCard}>
-                <Ionicons name="shield-checkmark-outline" size={32} color="#ff6b35" />
-                <Text style={styles.featureTitle}>Verified Affiliate</Text>
-                <Text style={styles.featureDescription}>Trusted partner with exclusive access</Text>
-              </View>
-
-              <View style={styles.featureCard}>
-                <Ionicons name="flash-outline" size={32} color="#ff6b35" />
-                <Text style={styles.featureTitle}>Quick Access</Text>
-                <Text style={styles.featureDescription}>Direct tunnel to the official store</Text>
-              </View>
-
-              <View style={styles.featureCard}>
-                <Ionicons name="gift-outline" size={32} color="#ff6b35" />
-                <Text style={styles.featureTitle}>Special Deals</Text>
-                <Text style={styles.featureDescription}>Exclusive offers through our affiliate link</Text>
-              </View>
-            </View>
-
-            {/* Call to Action */}
-            <View style={styles.ctaContainer}>
-              <Text style={styles.ctaText}>Ready to access the official store?</Text>
-              
-              <TouchableOpacity 
-                style={styles.mainButton}
-                onPress={openAffiliateLink}
-                activeOpacity={0.8}
-              >
-                <LinearGradient
-                  colors={['#ff6b35', '#ff8c42', '#ff6b35']}
-                  style={styles.buttonGradient}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 1 }}
-                >
-                  <Ionicons name="arrow-forward" size={24} color="white" style={styles.buttonIcon} />
-                  <Text style={styles.buttonText}>ENTER THE STORE</Text>
-                </LinearGradient>
-              </TouchableOpacity>
-
-              <TouchableOpacity 
-                style={styles.secondaryButton}
-                onPress={() => {
-                  Alert.alert(
-                    'Mad Max World Affiliate',
-                    'This is your official affiliate portal to The Alex Jones Store. Tap "ENTER THE STORE" to access authentic merchandise through our verified affiliate link: thealexjonesstore.com/madmaxworld',
-                    [{ text: 'Got it!' }]
-                  );
-                }}
-              >
-                <Text style={styles.secondaryButtonText}>Learn More About This Portal</Text>
-              </TouchableOpacity>
-            </View>
-
-            {/* Footer Info */}
-            <View style={styles.footerInfo}>
-              <Text style={styles.affiliateInfo}>
-                Affiliate Link: thealexjonesstore.com/madmaxworld
-              </Text>
-              <Text style={styles.disclaimer}>
-                Official affiliate partner • Secure transactions • Authentic products
-              </Text>
-            </View>
-          </Animated.View>
-        </ScrollView>
-      </LinearGradient>
+        {/* Affiliate Info */}
+        <View style={styles.affiliateContainer}>
+          <Text style={styles.affiliateLabel}>Affiliate Link:</Text>
+          <Text style={styles.affiliateLink}>thealexjonesstore.com/madmaxworld</Text>
+        </View>
+      </View>
     </SafeAreaView>
   );
 }
