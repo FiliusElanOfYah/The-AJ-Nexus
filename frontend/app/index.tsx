@@ -163,32 +163,35 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
   },
   
-  // TOP T-SHAPED SECTION (Chef's Hat)
+  // TOP T-SHAPED SECTION - Self-Contained
   topSection: {
     position: 'absolute',
     top: EQUAL_X_SPACING, // First X distance from top of screen
     width: '100%',
     alignItems: 'center',
+    height: (height - (3 * EQUAL_X_SPACING)) / 2, // Half the available space between X margins
   },
-  topClickableArea: {
+  topTShape: {
     alignItems: 'center',
     paddingHorizontal: 20,
     paddingVertical: 20,
     borderRadius: 20,
     position: 'relative',
-    width: T_WIDTH, // Same size as bottom T
+    width: T_WIDTH,
+    height: '100%', // Fill the allocated section
+    justifyContent: 'flex-start', // Header at top, logo below
   },
-  topClickableAreaActive: {
+  topTShapeActive: {
     backgroundColor: 'rgba(204, 0, 0, 0.1)',
   },
   topHeaderText: {
-    fontSize: width > 768 ? 32 : 26,
+    fontSize: width > 768 ? 28 : 22,
     fontFamily: Platform.OS === 'ios' ? 'Times New Roman' : 'serif',
     fontWeight: 'bold',
-    color: '#CC0000', // Lighter more electric red
-    letterSpacing: 4,
+    color: '#CC0000',
+    letterSpacing: 3,
     textAlign: 'center',
-    marginBottom: BLACK_DOT_SPACING, // First black dot spacing
+    marginBottom: BLACK_DOT_SPACING, // Small spacing before logo
     textShadowColor: 'rgba(204, 0, 0, 0.6)',
     textShadowOffset: { width: 0, height: 2 },
     textShadowRadius: 8,
@@ -206,32 +209,35 @@ const styles = StyleSheet.create({
     elevation: 10,
   },
 
-  // BOTTOM T-SHAPED SECTION
+  // BOTTOM T-SHAPED SECTION - Self-Contained
   bottomSection: {
     position: 'absolute',
-    top: height - EQUAL_X_SPACING - 200, // Third X distance from bottom (accounting for content height)
+    top: EQUAL_X_SPACING + (height - (3 * EQUAL_X_SPACING)) / 2 + EQUAL_X_SPACING, // After top T + middle X spacing
     width: '100%',
     alignItems: 'center',
+    height: (height - (3 * EQUAL_X_SPACING)) / 2, // Half the available space between X margins
   },
-  bottomClickableArea: {
+  bottomTShape: {
     alignItems: 'center',
     paddingHorizontal: 20,
     paddingVertical: 20,
     borderRadius: 20,
     position: 'relative',
-    width: T_WIDTH, // Same size as top T
+    width: T_WIDTH,
+    height: '100%', // Fill the allocated section
+    justifyContent: 'flex-start', // Header at top, logo below
   },
-  bottomClickableAreaActive: {
+  bottomTShapeActive: {
     backgroundColor: 'rgba(204, 0, 0, 0.1)',
   },
   bottomHeaderText: {
-    fontSize: width > 768 ? 32 : 26,
+    fontSize: width > 768 ? 28 : 22,
     fontFamily: Platform.OS === 'ios' ? 'Times New Roman' : 'serif',
     fontWeight: 'bold',
-    color: '#CC0000', // Lighter more electric red
-    letterSpacing: 4,
+    color: '#CC0000',
+    letterSpacing: 3,
     textAlign: 'center',
-    marginBottom: BLACK_DOT_SPACING, // Second black dot spacing (equal to first)
+    marginBottom: BLACK_DOT_SPACING, // Small spacing before logo (same as top)
     textShadowColor: 'rgba(204, 0, 0, 0.6)',
     textShadowOffset: { width: 0, height: 2 },
     textShadowRadius: 8,
