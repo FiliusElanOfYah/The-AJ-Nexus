@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """
-Backend API Testing for Mad Max World Affiliate Portal
-Tests all backend endpoints and database connectivity
+Comprehensive Backend API Testing for InfoWars Dual Tunnel Portal
+Tests all endpoints for production readiness including performance and error handling
 """
 
 import requests
 import json
+import time
 import sys
 from datetime import datetime
-import time
+from concurrent.futures import ThreadPoolExecutor
 
 # Get backend URL from frontend .env file
 def get_backend_url():
@@ -27,7 +28,21 @@ if not BASE_URL:
     sys.exit(1)
 
 API_BASE = f"{BASE_URL}/api"
-print(f"🔗 Testing backend at: {API_BASE}")
+print(f"🔗 Testing InfoWars Dual Tunnel Portal backend at: {API_BASE}")
+
+class InfoWarsPortalTester:
+    def __init__(self):
+        self.base_url = API_BASE
+        self.session = requests.Session()
+        self.test_results = {
+            "health_check": {"passed": False, "details": ""},
+            "click_tracking_banned_video": {"passed": False, "details": ""},
+            "click_tracking_alex_jones_store": {"passed": False, "details": ""},
+            "analytics": {"passed": False, "details": ""},
+            "database_persistence": {"passed": False, "details": ""},
+            "performance": {"passed": False, "details": ""},
+            "error_handling": {"passed": False, "details": ""}
+        }
 
 def test_health_check():
     """Test GET /api/ endpoint"""
