@@ -113,21 +113,21 @@ export default function Index() {
     
     try {
       const result = await Share.share({
-        message: 'Check out The AJ App! 🔥 Official portal to InfoWars & Alex Jones Store. Truth Above Polls! Download now: https://thealexjonesstore.com/madmaxworld',
-        title: 'The AJ App - Truth Above Polls',
+        message: 'Check out THE AJ NEXUS! 🔥 Official portal to InfoWars & Alex Jones Store. Truth Above Polls! Download now: https://thealexjonesstore.com/madmaxworld',
+        title: 'THE AJ NEXUS - Truth Above Polls',
         ...(Platform.OS === 'ios' && {
           url: 'https://thealexjonesstore.com/madmaxworld'
         })
       });
 
       if (result.action === Share.sharedAction) {
-        console.log('Successfully shared The AJ App!');
+        console.log('Successfully shared THE AJ NEXUS!');
       }
     } catch (error) {
       console.log('Share error:', error);
       // Fallback for web or if share fails
       Alert.alert(
-        'Share The AJ App',
+        'Share THE AJ NEXUS',
         'Copy this link to share: https://thealexjonesstore.com/madmaxworld',
         [
           { text: 'Cancel', style: 'cancel' },
@@ -139,6 +139,125 @@ export default function Index() {
               }
             }
           }
+        ]
+      );
+    }
+  };
+
+  const showLinkContextMenu = async (linkType: 'banned_video' | 'alex_jones_store' | 'infowars_store') => {
+    if (Platform.OS !== 'web') {
+      await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    }
+
+    const linkData = {
+      banned_video: {
+        url: 'https://banned.video/',
+        title: 'TRUTH ABOVE POLLS',
+        message: 'Check out TRUTH ABOVE POLLS on banned.video 🔥'
+      },
+      alex_jones_store: {
+        url: 'https://thealexjonesstore.com/madmaxworld',
+        title: 'NUTRITIONAL WHOLES',
+        message: 'Check out NUTRITIONAL WHOLES at The Alex Jones Store 🔥'
+      },
+      infowars_store: {
+        url: 'https://www.infowarsstore.com/',
+        title: 'InfoWars Store',
+        message: 'Check out the InfoWars Store 🔥'
+      }
+    };
+
+    const { url, title, message } = linkData[linkType];
+
+    const options = [
+      'Share Link',
+      'Copy Link Text',
+      'Copy Link Address', 
+      'Open in Browser',
+      'Cancel'
+    ];
+
+    if (Platform.OS === 'ios') {
+      ActionSheetIOS.showActionSheetWithOptions(
+        {
+          options,
+          cancelButtonIndex: 4,
+          title: title,
+        },
+        async (buttonIndex) => {
+          switch (buttonIndex) {
+            case 0: // Share Link
+              try {
+                await Share.share({ message, url });
+              } catch (error) {
+                console.log('Share failed:', error);
+              }
+              break;
+            case 1: // Copy Link Text
+              Clipboard.setString(title);
+              Alert.alert('Copied!', `"${title}" copied to clipboard`);
+              break;
+            case 2: // Copy Link Address
+              Clipboard.setString(url);
+              Alert.alert('Copied!', 'Link address copied to clipboard');
+              break;
+            case 3: // Open in Browser
+              try {
+                await WebBrowser.openBrowserAsync(url, {
+                  presentationStyle: WebBrowser.WebBrowserPresentationStyle.FULL_SCREEN,
+                  controlsColor: '#CC0000',
+                });
+              } catch (error) {
+                await Linking.openURL(url);
+              }
+              break;
+          }
+        }
+      );
+    } else {
+      // Android Alert
+      Alert.alert(
+        title,
+        'Choose an action:',
+        [
+          { 
+            text: 'Share Link', 
+            onPress: async () => {
+              try {
+                await Share.share({ message, url });
+              } catch (error) {
+                console.log('Share failed:', error);
+              }
+            }
+          },
+          { 
+            text: 'Copy Text', 
+            onPress: () => {
+              Clipboard.setString(title);
+              Alert.alert('Copied!', `"${title}" copied to clipboard`);
+            }
+          },
+          { 
+            text: 'Copy URL', 
+            onPress: () => {
+              Clipboard.setString(url);
+              Alert.alert('Copied!', 'Link address copied to clipboard');
+            }
+          },
+          { 
+            text: 'Open Browser', 
+            onPress: async () => {
+              try {
+                await WebBrowser.openBrowserAsync(url, {
+                  presentationStyle: WebBrowser.WebBrowserPresentationStyle.FULL_SCREEN,
+                  controlsColor: '#CC0000',
+                });
+              } catch (error) {
+                await Linking.openURL(url);
+              }
+            }
+          },
+          { text: 'Cancel', style: 'cancel' }
         ]
       );
     }
