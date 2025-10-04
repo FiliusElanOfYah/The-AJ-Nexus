@@ -5,8 +5,15 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/madmax-logo.jpg",
-    "scheme": "madmaxworld",
+    "scheme": "theajapp",
     "userInterfaceStyle": "dark",
+    "description": "Official AJ affiliate portal featuring dual tunnels to banned.video (Truth Above Polls) and The Alex Jones Store (Nutritional Wholes). Your direct access to tomorrow's news today!",
+    "keywords": ["alex jones", "infowars", "banned video", "truth", "affiliate", "store", "news"],
+    "splash": {
+      "image": "./assets/images/madmax-logo.jpg",
+      "resizeMode": "contain",
+      "backgroundColor": "#0a1a47"
+    },
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true
