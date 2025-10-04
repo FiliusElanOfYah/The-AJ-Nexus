@@ -372,6 +372,14 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
     elevation: 5,
   },
+  testButton: {
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    borderRadius: 15,
+    padding: 6,
+    borderWidth: 1,
+    borderColor: '#CC0000',
+    marginRight: 8,
+  },
   shareButton: {
     backgroundColor: 'rgba(255, 255, 255, 0.1)',
     borderRadius: 20,
