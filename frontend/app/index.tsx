@@ -176,46 +176,43 @@ function MainContent() {
 
     const { url, title, message } = linkData[linkType];
 
-    // Simple Alert for all platforms (works better on web)
-    Alert.alert(
-      title + ' Options',
-      'Choose an action:',
-      [
-        { 
-          text: 'Share Link', 
-          onPress: async () => {
+    const options = ['Share Link', 'Copy Text', 'Copy URL', 'Open in Browser', 'Cancel'];
+    const cancelButtonIndex = 4;
+
+    showActionSheetWithOptions(
+      {
+        options,
+        cancelButtonIndex,
+        title: `${title} Options`,
+        message: 'Choose an action:',
+        tintColor: '#CC0000', // Red theme color
+      },
+      async (selectedIndex) => {
+        switch (selectedIndex) {
+          case 0: // Share Link
             try {
               await Share.share({ message, url });
             } catch (error) {
               console.log('Share failed:', error);
             }
-          }
-        },
-        { 
-          text: 'Copy Text', 
-          onPress: () => {
+            break;
+          case 1: // Copy Text
             try {
               Clipboard.setString(title);
               Alert.alert('Copied!', `"${title}" copied to clipboard`);
             } catch (error) {
               console.log('Copy failed:', error);
             }
-          }
-        },
-        { 
-          text: 'Copy URL', 
-          onPress: () => {
+            break;
+          case 2: // Copy URL
             try {
               Clipboard.setString(url);
               Alert.alert('Copied!', 'Link address copied to clipboard');
             } catch (error) {
               console.log('Copy failed:', error);
             }
-          }
-        },
-        { 
-          text: 'Open Browser', 
-          onPress: async () => {
+            break;
+          case 3: // Open in Browser
             try {
               await WebBrowser.openBrowserAsync(url, {
                 presentationStyle: WebBrowser.WebBrowserPresentationStyle.FULL_SCREEN,
@@ -224,10 +221,12 @@ function MainContent() {
             } catch (error) {
               await Linking.openURL(url);
             }
-          }
-        },
-        { text: 'Cancel', style: 'cancel' }
-      ]
+            break;
+          case cancelButtonIndex:
+            // Cancelled
+            break;
+        }
+      }
     );
   };
 
