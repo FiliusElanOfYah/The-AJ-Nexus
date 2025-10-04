@@ -167,6 +167,9 @@ class InfoWarsPortalTester:
                 required_fields = ["total_clicks", "clicks_24h", "clicks_7d", "banned_video_clicks", "alex_jones_store_clicks", "links"]
                 missing_fields = [field for field in required_fields if field not in data]
                 
+                # Check if infowars_store_clicks is also tracked (new requirement)
+                has_infowars_tracking = "infowars_store_clicks" in data
+                
                 if missing_fields:
                     self.test_results["analytics"]["details"] = f"Missing fields: {missing_fields}"
                     return False
