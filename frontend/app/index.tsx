@@ -7,108 +7,117 @@ import {
   StatusBar,
   Linking,
   Alert,
-  ActivityIndicator,
   Image,
+  Dimensions,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
 import * as WebBrowser from 'expo-web-browser';
 
+const { height } = Dimensions.get('window');
+
 export default function Index() {
-  const [isRedirecting, setIsRedirecting] = useState(false);
-  const [countdown, setCountdown] = useState(3);
+  const [isRedirectingTop, setIsRedirectingTop] = useState(false);
+  const [isRedirectingBottom, setIsRedirectingBottom] = useState(false);
 
-  // Auto-redirect countdown
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCountdown((prev) => {
-        if (prev <= 1) {
-          clearInterval(timer);
-          openAffiliateLink();
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, []);
-
-  const openAffiliateLink = async () => {
-    setIsRedirecting(true);
-    const affiliateUrl = 'https://thealexjonesstore.com/madmaxworld';
+  const openTopLink = async () => {
+    setIsRedirectingTop(true);
+    const topUrl = 'https://banned.video/';
     
     try {
-      // Open directly in system browser for better experience
-      await Linking.openURL(affiliateUrl);
+      await Linking.openURL(topUrl);
     } catch (error) {
-      // Fallback to in-app browser
       try {
-        await WebBrowser.openBrowserAsync(affiliateUrl, {
+        await WebBrowser.openBrowserAsync(topUrl, {
           presentationStyle: WebBrowser.WebBrowserPresentationStyle.FULL_SCREEN,
-          controlsColor: '#ff6b35',
+          controlsColor: '#8B0000',
         });
       } catch (fallbackError) {
         Alert.alert(
-          'Redirect Available',
+          'Link Available',
+          'Visit: banned.video',
+          [{ text: 'OK' }]
+        );
+      }
+    }
+    setIsRedirectingTop(false);
+  };
+
+  const openBottomLink = async () => {
+    setIsRedirectingBottom(true);
+    const bottomUrl = 'https://thealexjonesstore.com/madmaxworld';
+    
+    try {
+      await Linking.openURL(bottomUrl);
+    } catch (error) {
+      try {
+        await WebBrowser.openBrowserAsync(bottomUrl, {
+          presentationStyle: WebBrowser.WebBrowserPresentationStyle.FULL_SCREEN,
+          controlsColor: '#8B0000',
+        });
+      } catch (fallbackError) {
+        Alert.alert(
+          'Link Available',
           'Visit: thealexjonesstore.com/madmaxworld',
           [{ text: 'OK' }]
         );
       }
     }
-    setIsRedirecting(false);
+    setIsRedirectingBottom(false);
   };
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor="#1a0808" />
+      <StatusBar barStyle="light-content" backgroundColor="#1e3a8a" />
       
       <View style={styles.content}>
-        {/* Main Logo/Branding */}
-        <View style={styles.logoContainer}>
-          <Image 
-            source={require('../assets/images/madmax-logo.jpg')} 
-            style={styles.logoImage}
-            resizeMode="contain"
-          />
-          <Text style={styles.titleMain}>MAD MAX WORLD</Text>
-          <Text style={styles.subtitle}>Fearless Patriots Portal</Text>
-          <Text style={styles.tagline}>"WE ARE NOT DESCENDED FROM FEARFUL MEN"</Text>
+        {/* Top Section - Truth Above Polls - 2/5 down (40%) */}
+        <View style={[styles.sectionContainer, { top: height * 0.15 }]}>
+          <Text style={styles.headerText}>TRUTH ABOVE POLLS</Text>
+          <TouchableOpacity 
+            style={styles.logoContainer}
+            onPress={openTopLink}
+            activeOpacity={0.8}
+            disabled={isRedirectingTop}
+          >
+            <Image 
+              source={require('../assets/images/infowars-logo.jpg')} 
+              style={styles.logoImage}
+              resizeMode="contain"
+            />
+            {isRedirectingTop && (
+              <View style={styles.loadingOverlay}>
+                <Text style={styles.loadingText}>Opening...</Text>
+              </View>
+            )}
+          </TouchableOpacity>
         </View>
 
-        {/* Redirect Status */}
-        <View style={styles.statusContainer}>
-          {isRedirecting ? (
-            <View style={styles.loadingContainer}>
-              <ActivityIndicator size="large" color="#ff6b35" />
-              <Text style={styles.redirectingText}>Redirecting to store...</Text>
-            </View>
-          ) : countdown > 0 ? (
-            <View style={styles.countdownContainer}>
-              <Text style={styles.countdownText}>Redirecting in {countdown}...</Text>
-              <Text style={styles.orText}>OR TAP BUTTON BELOW</Text>
-            </View>
-          ) : (
-            <View style={styles.readyContainer}>
-              <Text style={styles.readyText}>Ready to visit the store</Text>
-            </View>
-          )}
+        {/* Bottom Section - Nutritional Wholes - 4/5 down (80%) */}
+        <View style={[styles.sectionContainer, { top: height * 0.6 }]}>
+          <Text style={styles.headerText}>NUTRITIONAL WHOLES</Text>
+          <TouchableOpacity 
+            style={styles.logoContainer}
+            onPress={openBottomLink}
+            activeOpacity={0.8}
+            disabled={isRedirectingBottom}
+          >
+            <Image 
+              source={require('../assets/images/vip-club-logo.png')} 
+              style={styles.logoImage}
+              resizeMode="contain"
+            />
+            {isRedirectingBottom && (
+              <View style={styles.loadingOverlay}>
+                <Text style={styles.loadingText}>Opening...</Text>
+              </View>
+            )}
+          </TouchableOpacity>
         </View>
 
-        {/* Manual Button */}
-        <TouchableOpacity 
-          style={styles.storeButton}
-          onPress={openAffiliateLink}
-          activeOpacity={0.8}
-        >
-          <Ionicons name="arrow-forward-circle" size={24} color="white" />
-          <Text style={styles.buttonText}>GO TO STORE NOW</Text>
-        </TouchableOpacity>
-
-        {/* Affiliate Info */}
-        <View style={styles.affiliateContainer}>
-          <Text style={styles.affiliateLabel}>Affiliate Link:</Text>
-          <Text style={styles.affiliateLink}>thealexjonesstore.com/madmaxworld</Text>
+        {/* Footer Info */}
+        <View style={styles.footerContainer}>
+          <Text style={styles.footerText}>InfoWars Portal</Text>
+          <Text style={styles.footerSubtext}>Tomorrow's News Today</Text>
         </View>
       </View>
     </SafeAreaView>
@@ -118,123 +127,81 @@ export default function Index() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#1a0808',
+    backgroundColor: '#1e3a8a', // Navy Blue
   },
   content: {
     flex: 1,
-    justifyContent: 'center',
+    position: 'relative',
+  },
+  sectionContainer: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
     alignItems: 'center',
     paddingHorizontal: 32,
+  },
+  headerText: {
+    fontSize: 24,
+    fontWeight: '900',
+    color: '#8B0000', // Dark Crimson Red
+    letterSpacing: 3,
+    textAlign: 'center',
+    marginBottom: 20,
+    textShadowColor: 'rgba(139, 0, 0, 0.3)',
+    textShadowOffset: { width: 0, height: 2 },
+    textShadowRadius: 4,
   },
   logoContainer: {
-    alignItems: 'center',
-    marginBottom: 40,
-  },
-  logoImage: {
-    width: 120,
-    height: 120,
-    borderRadius: 60,
-    marginBottom: 16,
-  },
-  titleMain: {
-    fontSize: 28,
-    fontWeight: '900',
-    color: '#fff',
-    letterSpacing: 3,
-    marginTop: 16,
-    textAlign: 'center',
-  },
-  subtitle: {
-    fontSize: 16,
-    color: '#ff6b35',
-    marginTop: 8,
-    textAlign: 'center',
-    fontWeight: '600',
-  },
-  tagline: {
-    fontSize: 12,
-    color: '#ccc',
-    marginTop: 8,
-    textAlign: 'center',
-    fontWeight: '400',
-    fontStyle: 'italic',
-    letterSpacing: 1,
-  },
-  statusContainer: {
-    alignItems: 'center',
-    marginBottom: 40,
-    minHeight: 80,
-    justifyContent: 'center',
-  },
-  loadingContainer: {
-    alignItems: 'center',
-  },
-  redirectingText: {
-    fontSize: 16,
-    color: '#fff',
-    marginTop: 16,
-    fontWeight: '500',
-  },
-  countdownContainer: {
-    alignItems: 'center',
-  },
-  countdownText: {
-    fontSize: 18,
-    color: '#fff',
-    marginBottom: 12,
-    fontWeight: '600',
-  },
-  orText: {
-    fontSize: 14,
-    color: '#999',
-    fontWeight: '500',
-  },
-  readyContainer: {
-    alignItems: 'center',
-  },
-  readyText: {
-    fontSize: 16,
-    color: '#ccc',
-    textAlign: 'center',
-  },
-  storeButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#ff6b35',
-    paddingVertical: 16,
-    paddingHorizontal: 32,
-    borderRadius: 25,
-    marginBottom: 40,
-    minWidth: 200,
-    elevation: 8,
-    shadowColor: '#ff6b35',
+    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    borderRadius: 20,
+    padding: 20,
+    borderWidth: 2,
+    borderColor: '#8B0000',
+    shadowColor: '#8B0000',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 8,
+    elevation: 8,
+    position: 'relative',
   },
-  buttonText: {
-    fontSize: 16,
-    fontWeight: '700',
-    color: 'white',
-    marginLeft: 8,
-    letterSpacing: 1,
+  logoImage: {
+    width: 200,
+    height: 100,
   },
-  affiliateContainer: {
+  loadingOverlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: 'rgba(139, 0, 0, 0.8)',
+    borderRadius: 18,
+    justifyContent: 'center',
     alignItems: 'center',
-    paddingTop: 20,
-    borderTopWidth: 1,
-    borderTopColor: 'rgba(255, 255, 255, 0.1)',
   },
-  affiliateLabel: {
-    fontSize: 12,
-    color: '#999',
-    marginBottom: 4,
-  },
-  affiliateLink: {
-    fontSize: 14,
-    color: '#ff6b35',
+  loadingText: {
+    color: 'white',
+    fontSize: 16,
     fontWeight: '600',
-    textAlign: 'center',
+  },
+  footerContainer: {
+    position: 'absolute',
+    bottom: 30,
+    left: 0,
+    right: 0,
+    alignItems: 'center',
+  },
+  footerText: {
+    fontSize: 16,
+    color: '#8B0000',
+    fontWeight: '700',
+    letterSpacing: 2,
+  },
+  footerSubtext: {
+    fontSize: 12,
+    color: '#B0C4DE', // Light Steel Blue
+    fontWeight: '400',
+    marginTop: 4,
+    letterSpacing: 1,
   },
 });
