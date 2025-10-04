@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "THE AJ APP NEXUS",
-    "slug": "the-aj-app-nexus",
+    "name": "THE AJ NEXUS",
+    "slug": "the-aj-nexus",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/madmax-logo.jpg",
