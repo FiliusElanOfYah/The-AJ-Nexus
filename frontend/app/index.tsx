@@ -169,98 +169,59 @@ export default function Index() {
 
     const { url, title, message } = linkData[linkType];
 
-    const options = [
-      'Share Link',
-      'Copy Link Text',
-      'Copy Link Address', 
-      'Open in Browser',
-      'Cancel'
-    ];
-
-    if (Platform.OS === 'ios') {
-      ActionSheetIOS.showActionSheetWithOptions(
-        {
-          options,
-          cancelButtonIndex: 4,
-          title: title,
-        },
-        async (buttonIndex) => {
-          switch (buttonIndex) {
-            case 0: // Share Link
-              try {
-                await Share.share({ message, url });
-              } catch (error) {
-                console.log('Share failed:', error);
-              }
-              break;
-            case 1: // Copy Link Text
-              Clipboard.setString(title);
-              Alert.alert('Copied!', `"${title}" copied to clipboard`);
-              break;
-            case 2: // Copy Link Address
-              Clipboard.setString(url);
-              Alert.alert('Copied!', 'Link address copied to clipboard');
-              break;
-            case 3: // Open in Browser
-              try {
-                await WebBrowser.openBrowserAsync(url, {
-                  presentationStyle: WebBrowser.WebBrowserPresentationStyle.FULL_SCREEN,
-                  controlsColor: '#CC0000',
-                });
-              } catch (error) {
-                await Linking.openURL(url);
-              }
-              break;
+    // Simple Alert for all platforms (works better on web)
+    Alert.alert(
+      title + ' Options',
+      'Choose an action:',
+      [
+        { 
+          text: 'Share Link', 
+          onPress: async () => {
+            try {
+              await Share.share({ message, url });
+            } catch (error) {
+              console.log('Share failed:', error);
+            }
           }
-        }
-      );
-    } else {
-      // Android Alert
-      Alert.alert(
-        title,
-        'Choose an action:',
-        [
-          { 
-            text: 'Share Link', 
-            onPress: async () => {
-              try {
-                await Share.share({ message, url });
-              } catch (error) {
-                console.log('Share failed:', error);
-              }
-            }
-          },
-          { 
-            text: 'Copy Text', 
-            onPress: () => {
+        },
+        { 
+          text: 'Copy Text', 
+          onPress: () => {
+            try {
               Clipboard.setString(title);
               Alert.alert('Copied!', `"${title}" copied to clipboard`);
+            } catch (error) {
+              console.log('Copy failed:', error);
             }
-          },
-          { 
-            text: 'Copy URL', 
-            onPress: () => {
+          }
+        },
+        { 
+          text: 'Copy URL', 
+          onPress: () => {
+            try {
               Clipboard.setString(url);
               Alert.alert('Copied!', 'Link address copied to clipboard');
+            } catch (error) {
+              console.log('Copy failed:', error);
             }
-          },
-          { 
-            text: 'Open Browser', 
-            onPress: async () => {
-              try {
-                await WebBrowser.openBrowserAsync(url, {
-                  presentationStyle: WebBrowser.WebBrowserPresentationStyle.FULL_SCREEN,
-                  controlsColor: '#CC0000',
-                });
-              } catch (error) {
-                await Linking.openURL(url);
-              }
+          }
+        },
+        { 
+          text: 'Open Browser', 
+          onPress: async () => {
+            try {
+              await WebBrowser.openBrowserAsync(url, {
+                presentationStyle: WebBrowser.WebBrowserPresentationStyle.FULL_SCREEN,
+                controlsColor: '#CC0000',
+              });
+            } catch (error) {
+              await Linking.openURL(url);
             }
-          },
-          { text: 'Cancel', style: 'cancel' }
-        ]
-      );
-    }
+          }
+        },
+        { text: 'Cancel', style: 'cancel' }
+      ]
+    );
   };
 
   return (
