@@ -52,24 +52,30 @@ export default function Index() {
     trackAppLaunch();
   }, []);
 
-  const handlePress = async (url: string, linkType: 'top' | 'bottom') => {
+  const handlePress = async (url: string, linkType: 'top' | 'bottom' | 'infowars') => {
     // Haptic feedback
     if (Platform.OS !== 'web') {
       await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     }
 
-    const setLoading = linkType === 'top' ? setIsRedirectingTop : setIsRedirectingBottom;
-    setLoading(true);
+    const setLoading = linkType === 'top' ? setIsRedirectingTop : 
+                     linkType === 'bottom' ? setIsRedirectingBottom : 
+                     null; // No loading state for infowars link (text link)
+    if (setLoading) setLoading(true);
 
     // Track click
     try {
       const EXPO_PUBLIC_BACKEND_URL = process.env.EXPO_PUBLIC_BACKEND_URL;
       if (EXPO_PUBLIC_BACKEND_URL) {
+        let trackingType = 'banned_video';
+        if (linkType === 'bottom') trackingType = 'alex_jones_store';
+        else if (linkType === 'infowars') trackingType = 'infowars_store';
+        
         await fetch(`${EXPO_PUBLIC_BACKEND_URL}/api/track-click`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            link_type: linkType === 'top' ? 'banned_video' : 'alex_jones_store',
+            link_type: trackingType,
             user_agent: navigator.userAgent,
             referrer: document.referrer,
           }),
