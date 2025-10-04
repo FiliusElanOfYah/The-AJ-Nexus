@@ -165,13 +165,12 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
   },
   
-  // TOP T-SHAPED SECTION - Self-Contained
+  // TOP T-SHAPED SECTION - Positioned for equal X spacing
   topSection: {
     position: 'absolute',
-    top: EQUAL_X_SPACING, // First X distance from top of screen
+    top: EQUAL_X_SPACING, // X1: First equal distance from top of screen
     width: '100%',
     alignItems: 'center',
-    height: (height - (3 * EQUAL_X_SPACING)) / 2, // Half the available space between X margins
   },
   topTShape: {
     alignItems: 'center',
@@ -180,7 +179,6 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     position: 'relative',
     width: T_WIDTH,
-    height: '100%', // Fill the allocated section
     justifyContent: 'flex-start', // Header at top, logo below
   },
   topTShapeActive: {
