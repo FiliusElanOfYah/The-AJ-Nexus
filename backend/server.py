@@ -31,11 +31,13 @@ class AffiliateClick(BaseModel):
     ip_address: Optional[str] = None
     timestamp: datetime = Field(default_factory=datetime.utcnow)
     referrer: Optional[str] = None
+    link_type: Optional[str] = None  # "banned_video" or "alex_jones_store"
 
 class AffiliateClickCreate(BaseModel):
     user_agent: Optional[str] = None
     ip_address: Optional[str] = None
     referrer: Optional[str] = None
+    link_type: Optional[str] = None
 
 class StatusCheck(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
