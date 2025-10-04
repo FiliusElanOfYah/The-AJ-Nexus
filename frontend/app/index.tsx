@@ -211,11 +211,11 @@ const styles = StyleSheet.create({
     elevation: 10,
   },
 
-  // BOTTOM SECTION - Moved up by 1/3 of the gap
+  // BOTTOM SECTION - Fine-tuned positioning (moved back down halfway)
   bottomSection: {
     position: 'absolute',
-    // Reduce Purple X spacing by about 1/3 to move up
-    top: YELLOW_X_SPACING + 35 + GREEN_X_SPACING + 140 + (PURPLE_X_SPACING * 0.67),
+    // Split the difference - moved back down by half the previous adjustment
+    top: YELLOW_X_SPACING + 35 + GREEN_X_SPACING + 140 + (PURPLE_X_SPACING * 0.835),
     width: '100%',
     alignItems: 'center',
   },
