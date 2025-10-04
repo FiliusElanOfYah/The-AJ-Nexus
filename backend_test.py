@@ -163,8 +163,8 @@ class InfoWarsPortalTester:
             if response.status_code == 200:
                 data = response.json()
                 
-                # Check required fields
-                required_fields = ["total_clicks", "clicks_24h", "clicks_7d", "banned_video_clicks", "alex_jones_store_clicks", "links"]
+                # Check required fields including the new infowars_store_clicks
+                required_fields = ["total_clicks", "clicks_24h", "clicks_7d", "banned_video_clicks", "alex_jones_store_clicks", "infowars_store_clicks", "links"]
                 missing_fields = [field for field in required_fields if field not in data]
                 
                 # Check if infowars_store_clicks is also tracked (new requirement)
