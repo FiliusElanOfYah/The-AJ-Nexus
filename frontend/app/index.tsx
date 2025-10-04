@@ -321,7 +321,16 @@ function MainContent() {
               isRedirectingTop && styles.topTShapeActive
             ]}
             onPress={openTopLink}
-            onLongPress={() => showLinkContextMenu('banned_video')}
+            onLongPress={() => {
+              console.log('Long press triggered for: banned_video');
+              showLinkContextMenu('banned_video');
+            }}
+            delayLongPress={500}
+            onContextMenu={Platform.OS === 'web' ? (e) => {
+              e.preventDefault();
+              console.log('Right click triggered for: banned_video');
+              showLinkContextMenu('banned_video');
+            } : undefined}
             activeOpacity={0.7}
             disabled={isRedirectingTop}
           >
