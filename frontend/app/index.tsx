@@ -147,10 +147,18 @@ export default function Index() {
   );
 }
 
-// PERFECT SPACING SYSTEM FROM YOUR SKETCH
-const YELLOW_X_SPACING = height * 0.12; // Yellow Xs - equal spacing top/bottom
-const PURPLE_X_SPACING = YELLOW_X_SPACING; // Purple X - same as yellow (middle spacing)
-const GREEN_X_SPACING = 20; // Green Xs - small space between header and logo
+// CONSISTENT SPACING SYSTEM 
+const GREEN_X_SPACING = 16; // Green Xs - header to logo (both equal)
+const YELLOW_X_SPACING = height * 0.08; // Yellow Xs - window edges (both equal) 
+const ESTIMATED_HEADER_HEIGHT = 30;
+const ESTIMATED_LOGO_HEIGHT = 120;
+const ESTIMATED_PADDING = 40;
+
+// Calculate Purple X to fit everything without cutting off
+const CONTENT_HEIGHT = (ESTIMATED_HEADER_HEIGHT + GREEN_X_SPACING + ESTIMATED_LOGO_HEIGHT + ESTIMATED_PADDING) * 2;
+const AVAILABLE_MIDDLE_SPACE = height - (YELLOW_X_SPACING * 2) - CONTENT_HEIGHT;
+const PURPLE_X_SPACING = Math.max(AVAILABLE_MIDDLE_SPACE, 20); // At least 20px, or whatever fits
+
 const T_WIDTH = width * 0.85; // Clickable area width
 
 const styles = StyleSheet.create({
