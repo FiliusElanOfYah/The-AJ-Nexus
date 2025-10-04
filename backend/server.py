@@ -62,10 +62,18 @@ async def track_affiliate_click(click_data: AffiliateClickCreate):
 
 @api_router.get("/analytics", response_model=dict)
 async def get_affiliate_analytics():
-    """Get basic analytics for affiliate clicks"""
+    """Get basic analytics for both affiliate links"""
     try:
         # Count total clicks
         total_clicks = await db.affiliate_clicks.count_documents({})
+        
+        # Count clicks by link type
+        banned_video_clicks = await db.affiliate_clicks.count_documents({
+            "link_type": "banned_video"
+        })
+        alex_jones_store_clicks = await db.affiliate_clicks.count_documents({
+            "link_type": "alex_jones_store"
+        })
         
         # Get clicks from last 24 hours
         from datetime import timedelta
@@ -84,7 +92,12 @@ async def get_affiliate_analytics():
             "total_clicks": total_clicks,
             "clicks_24h": recent_clicks,
             "clicks_7d": weekly_clicks,
-            "affiliate_link": "thealexjonesstore.com/madmaxworld"
+            "banned_video_clicks": banned_video_clicks,
+            "alex_jones_store_clicks": alex_jones_store_clicks,
+            "links": {
+                "truth_above_polls": "banned.video",
+                "nutritional_wholes": "thealexjonesstore.com/madmaxworld"
+            }
         }
     except Exception as e:
         logging.error(f"Error getting analytics: {e}")
