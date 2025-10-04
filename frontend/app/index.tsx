@@ -237,7 +237,7 @@ export default function Index() {
           {/* Test Context Menu Button */}
           <TouchableOpacity 
             style={styles.testButton} 
-            onPress={() => showLinkContextMenu('banned_video')}
+            onPress={() => Alert.alert('Test', 'Button works!')}
             activeOpacity={0.7}
           >
             <Ionicons name="ellipsis-vertical" size={16} color="#CC0000" />
