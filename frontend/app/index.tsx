@@ -418,8 +418,8 @@ const styles = StyleSheet.create({
   // INFOWARS STORE LINK SECTION
   infowarsLinkSection: {
     position: 'absolute',
-    // 2/3 from bottom logo to window bottom (approximately 93% from top)
-    top: height * 0.93,
+    // 2/3 from bottom logo to window bottom (moved up to be more visible)
+    top: height * 0.85,
     width: '100%',
     alignItems: 'center',
   },
