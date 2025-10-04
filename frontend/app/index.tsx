@@ -401,7 +401,16 @@ function MainContent() {
         <View style={styles.infowarsLinkSection}>
           <TouchableOpacity 
             onPress={() => handlePress('https://www.infowarsstore.com/', 'infowars')}
-            onLongPress={() => showLinkContextMenu('infowars_store')}
+            onLongPress={() => {
+              console.log('Long press triggered for: infowars_store');
+              showLinkContextMenu('infowars_store');
+            }}
+            delayLongPress={500}
+            onContextMenu={Platform.OS === 'web' ? (e) => {
+              e.preventDefault();
+              console.log('Right click triggered for: infowars_store');
+              showLinkContextMenu('infowars_store');
+            } : undefined}
             activeOpacity={0.7}
           >
             <Text style={styles.infowarsLinkText}>infowarsstore.com</Text>
