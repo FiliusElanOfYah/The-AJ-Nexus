@@ -4,7 +4,7 @@
     "slug": "infowars-portal-dual-tunnel",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/madmax-logo.jpg",
     "scheme": "madmaxworld",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
