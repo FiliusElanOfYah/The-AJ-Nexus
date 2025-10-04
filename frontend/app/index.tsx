@@ -433,6 +433,10 @@ const styles = StyleSheet.create({
     textShadowColor: 'rgba(204, 0, 0, 0.6)',
     textShadowOffset: { width: 0, height: 2 },
     textShadowRadius: 8,
+    backgroundColor: 'rgba(255, 255, 255, 0.1)', // Subtle background to make it visible
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    borderRadius: 8,
   },
 
   // SHARED STYLES
