@@ -65,7 +65,11 @@ export default function Index() {
       <View style={styles.content}>
         {/* Main Logo/Branding */}
         <View style={styles.logoContainer}>
-          <Ionicons name="storefront" size={80} color="#ff6b35" />
+          <Image 
+            source={require('../assets/images/madmax-logo.jpg')} 
+            style={styles.logoImage}
+            resizeMode="contain"
+          />
           <Text style={styles.titleMain}>MAD MAX WORLD</Text>
           <Text style={styles.subtitle}>Official Alex Jones Store Portal</Text>
         </View>
