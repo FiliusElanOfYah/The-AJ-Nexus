@@ -164,6 +164,9 @@ backend:
         - working: true
           agent: "testing"
           comment: "GET /api/analytics endpoint tested successfully. Returns separate tracking for banned_video_clicks and alex_jones_store_clicks, plus total_clicks, clicks_24h, clicks_7d. Includes correct dual portal links structure."
+        - working: true
+          agent: "testing"
+          comment: "Updated analytics endpoint to include infowars_store_clicks tracking. Now returns separate statistics for all three link types: banned_video_clicks, alex_jones_store_clicks, and infowars_store_clicks. Links object updated to include infowars_store: infowarsstore.com."
 
   - task: "Database Persistence"
     implemented: true
