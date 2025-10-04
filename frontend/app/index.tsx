@@ -176,58 +176,116 @@ function MainContent() {
 
     const { url, title, message } = linkData[linkType];
 
-    const options = ['Share Link', 'Copy Text', 'Copy URL', 'Open in Browser', 'Cancel'];
-    const cancelButtonIndex = 4;
+    // Use ActionSheet for mobile platforms, Alert for web
+    if (Platform.OS === 'web') {
+      // Fallback to Alert for web compatibility
+      Alert.alert(
+        `${title} Options`,
+        'Choose an action:',
+        [
+          { 
+            text: 'Share Link', 
+            onPress: async () => {
+              try {
+                await Share.share({ message, url });
+              } catch (error) {
+                console.log('Share failed:', error);
+              }
+            }
+          },
+          { 
+            text: 'Copy Text', 
+            onPress: () => {
+              try {
+                Clipboard.setString(title);
+                Alert.alert('Copied!', `"${title}" copied to clipboard`);
+              } catch (error) {
+                console.log('Copy failed:', error);
+              }
+            }
+          },
+          { 
+            text: 'Copy URL', 
+            onPress: () => {
+              try {
+                Clipboard.setString(url);
+                Alert.alert('Copied!', 'Link address copied to clipboard');
+              } catch (error) {
+                console.log('Copy failed:', error);
+              }
+            }
+          },
+          { 
+            text: 'Open Browser', 
+            onPress: async () => {
+              try {
+                await WebBrowser.openBrowserAsync(url, {
+                  presentationStyle: WebBrowser.WebBrowserPresentationStyle.FULL_SCREEN,
+                  controlsColor: '#CC0000',
+                });
+              } catch (error) {
+                await Linking.openURL(url);
+              }
+            }
+          },
+          { text: 'Cancel', style: 'cancel' }
+        ]
+      );
+    } else {
+      // Use ActionSheet for native platforms
+      const options = ['Share Link', 'Copy Text', 'Copy URL', 'Open in Browser', 'Cancel'];
+      const cancelButtonIndex = 4;
 
-    showActionSheetWithOptions(
-      {
-        options,
-        cancelButtonIndex,
-        title: `${title} Options`,
-        message: 'Choose an action:',
-        tintColor: '#CC0000', // Red theme color
-      },
-      async (selectedIndex) => {
-        switch (selectedIndex) {
-          case 0: // Share Link
-            try {
-              await Share.share({ message, url });
-            } catch (error) {
-              console.log('Share failed:', error);
-            }
-            break;
-          case 1: // Copy Text
-            try {
-              Clipboard.setString(title);
-              Alert.alert('Copied!', `"${title}" copied to clipboard`);
-            } catch (error) {
-              console.log('Copy failed:', error);
-            }
-            break;
-          case 2: // Copy URL
-            try {
-              Clipboard.setString(url);
-              Alert.alert('Copied!', 'Link address copied to clipboard');
-            } catch (error) {
-              console.log('Copy failed:', error);
-            }
-            break;
-          case 3: // Open in Browser
-            try {
-              await WebBrowser.openBrowserAsync(url, {
-                presentationStyle: WebBrowser.WebBrowserPresentationStyle.FULL_SCREEN,
-                controlsColor: '#CC0000',
-              });
-            } catch (error) {
-              await Linking.openURL(url);
-            }
-            break;
-          case cancelButtonIndex:
-            // Cancelled
-            break;
+      showActionSheetWithOptions(
+        {
+          options,
+          cancelButtonIndex,
+          title: `${title} Options`,
+          message: 'Choose an action:',
+          tintColor: '#CC0000', // Red theme color
+        },
+        async (selectedIndex) => {
+          switch (selectedIndex) {
+            case 0: // Share Link
+              try {
+                await Share.share({ message, url });
+              } catch (error) {
+                console.log('Share failed:', error);
+              }
+              break;
+            case 1: // Copy Text
+              try {
+                Clipboard.setString(title);
+                Alert.alert('Copied!', `"${title}" copied to clipboard`);
+              } catch (error) {
+                console.log('Copy failed:', error);
+              }
+              break;
+            case 2: // Copy URL
+              try {
+                Clipboard.setString(url);
+                Alert.alert('Copied!', 'Link address copied to clipboard');
+              } catch (error) {
+                console.log('Copy failed:', error);
+              }
+              break;
+            case 3: // Open in Browser
+              try {
+                await WebBrowser.openBrowserAsync(url, {
+                  presentationStyle: WebBrowser.WebBrowserPresentationStyle.FULL_SCREEN,
+                  controlsColor: '#CC0000',
+                });
+              } catch (error) {
+                await Linking.openURL(url);
+              }
+              break;
+            case cancelButtonIndex:
+              // Cancelled
+              break;
+          }
         }
-      }
-    );
+      );
+    }
   };
 
   return (
