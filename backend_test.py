@@ -424,7 +424,7 @@ if __name__ == "__main__":
     results = tester.run_all_tests()
     
     # Exit with error code if any critical tests failed
-    critical_tests = ["health_check", "click_tracking_banned_video", "click_tracking_alex_jones_store", "analytics"]
+    critical_tests = ["health_check", "click_tracking_banned_video", "click_tracking_alex_jones_store", "click_tracking_infowars_store", "analytics"]
     critical_failures = [test for test in critical_tests if not results[test]["passed"]]
     
     if critical_failures:
