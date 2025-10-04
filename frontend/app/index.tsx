@@ -363,7 +363,16 @@ function MainContent() {
               isRedirectingBottom && styles.bottomTShapeActive
             ]}
             onPress={openBottomLink}
-            onLongPress={() => showLinkContextMenu('alex_jones_store')}
+            onLongPress={() => {
+              console.log('Long press triggered for: alex_jones_store');
+              showLinkContextMenu('alex_jones_store');
+            }}
+            delayLongPress={500}
+            onContextMenu={Platform.OS === 'web' ? (e) => {
+              e.preventDefault();
+              console.log('Right click triggered for: alex_jones_store');
+              showLinkContextMenu('alex_jones_store');
+            } : undefined}
             activeOpacity={0.7}
             disabled={isRedirectingBottom}
           >
