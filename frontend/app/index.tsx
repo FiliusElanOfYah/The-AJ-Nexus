@@ -164,10 +164,10 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
   },
   
-  // TOP T-SHAPED SECTION - Positioned for equal X spacing
+  // TOP SECTION - Yellow X spacing from top
   topSection: {
     position: 'absolute',
-    top: EQUAL_X_SPACING, // X1: First equal distance from top of screen
+    top: YELLOW_X_SPACING, // Yellow X: Top of window to top of header
     width: '100%',
     alignItems: 'center',
   },
