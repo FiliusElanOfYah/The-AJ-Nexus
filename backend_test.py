@@ -43,7 +43,7 @@ class InfoWarsPortalTester:
             "performance": {"passed": False, "details": ""},
             "error_handling": {"passed": False, "details": ""}
         }
-
+    
     def test_health_check(self):
         """Test GET /api/ - should return InfoWars Dual Tunnel Portal info with both portal links"""
         print("\n=== Testing Health Check Endpoint ===")
@@ -95,181 +95,339 @@ class InfoWarsPortalTester:
         except Exception as e:
             self.test_results["health_check"]["details"] = f"Exception: {str(e)}"
             return False
-
-def test_track_click():
-    """Test POST /api/track-click endpoint"""
-    print("\n📊 Testing Affiliate Click Tracking...")
     
-    # Test data that looks realistic for Mad Max World affiliate portal
-    test_click_data = {
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "ip_address": "192.168.1.100",
-        "referrer": "https://madmaxworld.com/shop"
-    }
-    
-    try:
-        response = requests.post(
-            f"{API_BASE}/track-click", 
-            json=test_click_data,
-            headers={"Content-Type": "application/json"},
-            timeout=10
-        )
-        print(f"Status Code: {response.status_code}")
-        
-        if response.status_code == 200:
-            data = response.json()
-            print(f"Response: {json.dumps(data, indent=2)}")
+    def test_click_tracking(self, link_type):
+        """Test POST /api/track-click with specific link_type"""
+        print(f"\n=== Testing Click Tracking for {link_type} ===")
+        try:
+            test_data = {
+                "user_agent": "Mozilla/5.0 (InfoWars Test Browser)",
+                "ip_address": "192.168.1.100",
+                "referrer": "https://infowars.com",
+                "link_type": link_type
+            }
             
-            # Verify response structure
-            expected_fields = ["id", "user_agent", "ip_address", "timestamp", "referrer"]
-            missing_fields = [field for field in expected_fields if field not in data]
+            response = self.session.post(f"{self.base_url}/track-click", json=test_data)
+            print(f"Status Code: {response.status_code}")
+            print(f"Response: {response.text}")
             
-            if missing_fields:
-                print(f"❌ Missing fields in response: {missing_fields}")
-                return False
-            
-            # Verify data matches what we sent
-            if (data.get("user_agent") == test_click_data["user_agent"] and
-                data.get("ip_address") == test_click_data["ip_address"] and
-                data.get("referrer") == test_click_data["referrer"]):
-                print("✅ Click tracking passed - data saved correctly")
+            if response.status_code == 200:
+                data = response.json()
+                
+                # Check required fields in response
+                required_fields = ["id", "user_agent", "ip_address", "timestamp", "referrer", "link_type"]
+                missing_fields = [field for field in required_fields if field not in data]
+                
+                if missing_fields:
+                    self.test_results[f"click_tracking_{link_type}"]["details"] = f"Missing response fields: {missing_fields}"
+                    return False
+                
+                # Verify data matches what was sent
+                for key, value in test_data.items():
+                    if data.get(key) != value:
+                        self.test_results[f"click_tracking_{link_type}"]["details"] = f"Data mismatch for {key}: expected {value}, got {data.get(key)}"
+                        return False
+                
+                # Check UUID format
+                if len(data["id"]) != 36 or data["id"].count("-") != 4:
+                    self.test_results[f"click_tracking_{link_type}"]["details"] = f"Invalid UUID format: {data['id']}"
+                    return False
+                
+                # Check timestamp format
+                try:
+                    datetime.fromisoformat(data["timestamp"].replace("Z", "+00:00"))
+                except:
+                    self.test_results[f"click_tracking_{link_type}"]["details"] = f"Invalid timestamp format: {data['timestamp']}"
+                    return False
+                
+                self.test_results[f"click_tracking_{link_type}"]["passed"] = True
+                self.test_results[f"click_tracking_{link_type}"]["details"] = f"Click tracking for {link_type} successful with proper UUID and timestamp"
                 return True
             else:
-                print("❌ Response data doesn't match input data")
+                self.test_results[f"click_tracking_{link_type}"]["details"] = f"HTTP {response.status_code}: {response.text}"
                 return False
-        else:
-            print(f"❌ Click tracking failed with status {response.status_code}")
-            print(f"Response: {response.text}")
+                
+        except Exception as e:
+            self.test_results[f"click_tracking_{link_type}"]["details"] = f"Exception: {str(e)}"
             return False
+    
+    def test_analytics(self):
+        """Test GET /api/analytics - should show separate tracking for both links"""
+        print("\n=== Testing Analytics Endpoint ===")
+        try:
+            response = self.session.get(f"{self.base_url}/analytics")
+            print(f"Status Code: {response.status_code}")
+            print(f"Response: {response.text}")
             
-    except requests.exceptions.RequestException as e:
-        print(f"❌ Click tracking failed with error: {e}")
-        return False
-
-def test_analytics():
-    """Test GET /api/analytics endpoint"""
-    print("\n📈 Testing Analytics Endpoint...")
-    try:
-        response = requests.get(f"{API_BASE}/analytics", timeout=10)
-        print(f"Status Code: {response.status_code}")
-        
-        if response.status_code == 200:
-            data = response.json()
-            print(f"Response: {json.dumps(data, indent=2)}")
-            
-            # Verify expected fields
-            expected_fields = ["total_clicks", "clicks_24h", "clicks_7d", "affiliate_link"]
-            missing_fields = [field for field in expected_fields if field not in data]
-            
-            if missing_fields:
-                print(f"❌ Missing fields: {missing_fields}")
+            if response.status_code == 200:
+                data = response.json()
+                
+                # Check required fields
+                required_fields = ["total_clicks", "clicks_24h", "clicks_7d", "banned_video_clicks", "alex_jones_store_clicks", "links"]
+                missing_fields = [field for field in required_fields if field not in data]
+                
+                if missing_fields:
+                    self.test_results["analytics"]["details"] = f"Missing fields: {missing_fields}"
+                    return False
+                
+                # Check that all numeric fields are integers
+                numeric_fields = ["total_clicks", "clicks_24h", "clicks_7d", "banned_video_clicks", "alex_jones_store_clicks"]
+                for field in numeric_fields:
+                    if not isinstance(data[field], int) or data[field] < 0:
+                        self.test_results["analytics"]["details"] = f"Invalid {field}: {data[field]} (should be non-negative integer)"
+                        return False
+                
+                # Check links structure
+                links = data.get("links", {})
+                expected_links = {
+                    "truth_above_polls": "banned.video",
+                    "nutritional_wholes": "thealexjonesstore.com/madmaxworld"
+                }
+                
+                for key, expected_value in expected_links.items():
+                    if links.get(key) != expected_value:
+                        self.test_results["analytics"]["details"] = f"Link {key} incorrect: expected {expected_value}, got {links.get(key)}"
+                        return False
+                
+                self.test_results["analytics"]["passed"] = True
+                self.test_results["analytics"]["details"] = f"Analytics working - Total: {data['total_clicks']}, Banned Video: {data['banned_video_clicks']}, Alex Jones Store: {data['alex_jones_store_clicks']}"
+                return True
+            else:
+                self.test_results["analytics"]["details"] = f"HTTP {response.status_code}: {response.text}"
+                return False
+                
+        except Exception as e:
+            self.test_results["analytics"]["details"] = f"Exception: {str(e)}"
+            return False
+    
+    def test_database_persistence(self):
+        """Test that data is properly saved and retrieved"""
+        print("\n=== Testing Database Persistence ===")
+        try:
+            # Get initial analytics
+            initial_response = self.session.get(f"{self.base_url}/analytics")
+            if initial_response.status_code != 200:
+                self.test_results["database_persistence"]["details"] = "Failed to get initial analytics"
                 return False
             
-            # Verify data types
-            numeric_fields = ["total_clicks", "clicks_24h", "clicks_7d"]
-            for field in numeric_fields:
-                if not isinstance(data.get(field), int):
-                    print(f"❌ Field {field} should be integer, got {type(data.get(field))}")
+            initial_data = initial_response.json()
+            initial_banned_video = initial_data["banned_video_clicks"]
+            initial_alex_jones = initial_data["alex_jones_store_clicks"]
+            
+            # Add a click for banned_video
+            click_data = {
+                "user_agent": "Test Persistence Browser",
+                "ip_address": "10.0.0.1",
+                "referrer": "https://test-persistence.com",
+                "link_type": "banned_video"
+            }
+            
+            click_response = self.session.post(f"{self.base_url}/track-click", json=click_data)
+            if click_response.status_code != 200:
+                self.test_results["database_persistence"]["details"] = "Failed to track test click"
+                return False
+            
+            # Wait a moment for database write
+            time.sleep(1)
+            
+            # Get updated analytics
+            updated_response = self.session.get(f"{self.base_url}/analytics")
+            if updated_response.status_code != 200:
+                self.test_results["database_persistence"]["details"] = "Failed to get updated analytics"
+                return False
+            
+            updated_data = updated_response.json()
+            updated_banned_video = updated_data["banned_video_clicks"]
+            updated_alex_jones = updated_data["alex_jones_store_clicks"]
+            
+            # Verify the banned_video count increased by 1
+            if updated_banned_video != initial_banned_video + 1:
+                self.test_results["database_persistence"]["details"] = f"Banned video clicks didn't increase correctly: {initial_banned_video} -> {updated_banned_video}"
+                return False
+            
+            # Verify alex_jones count stayed the same
+            if updated_alex_jones != initial_alex_jones:
+                self.test_results["database_persistence"]["details"] = f"Alex Jones clicks changed unexpectedly: {initial_alex_jones} -> {updated_alex_jones}"
+                return False
+            
+            self.test_results["database_persistence"]["passed"] = True
+            self.test_results["database_persistence"]["details"] = f"Database persistence verified - banned_video: {initial_banned_video} -> {updated_banned_video}, alex_jones_store: {initial_alex_jones} (unchanged)"
+            return True
+            
+        except Exception as e:
+            self.test_results["database_persistence"]["details"] = f"Exception: {str(e)}"
+            return False
+    
+    def test_performance(self):
+        """Test response times and concurrent requests"""
+        print("\n=== Testing Performance ===")
+        try:
+            # Test single request response time
+            start_time = time.time()
+            response = self.session.get(f"{self.base_url}/")
+            single_request_time = time.time() - start_time
+            
+            if response.status_code != 200:
+                self.test_results["performance"]["details"] = "Health check failed during performance test"
+                return False
+            
+            print(f"Single request time: {single_request_time:.3f}s")
+            
+            # Test concurrent requests
+            def make_request():
+                try:
+                    resp = requests.get(f"{self.base_url}/analytics", timeout=10)
+                    return resp.status_code == 200
+                except:
                     return False
             
-            # Verify affiliate link
-            if "thealexjonesstore.com/madmaxworld" in data.get("affiliate_link", ""):
-                print("✅ Analytics passed - correct affiliate link detected")
+            concurrent_requests = 5
+            start_time = time.time()
+            
+            with ThreadPoolExecutor(max_workers=concurrent_requests) as executor:
+                futures = [executor.submit(make_request) for _ in range(concurrent_requests)]
+                results = [future.result() for future in futures]
+            
+            concurrent_time = time.time() - start_time
+            success_rate = sum(results) / len(results)
+            
+            print(f"Concurrent requests ({concurrent_requests}): {concurrent_time:.3f}s, Success rate: {success_rate:.2%}")
+            
+            # Performance criteria
+            if single_request_time > 5.0:
+                self.test_results["performance"]["details"] = f"Single request too slow: {single_request_time:.3f}s"
+                return False
+            
+            if success_rate < 0.8:
+                self.test_results["performance"]["details"] = f"Concurrent request success rate too low: {success_rate:.2%}"
+                return False
+            
+            self.test_results["performance"]["passed"] = True
+            self.test_results["performance"]["details"] = f"Performance good - Single: {single_request_time:.3f}s, Concurrent success: {success_rate:.2%}"
+            return True
+            
+        except Exception as e:
+            self.test_results["performance"]["details"] = f"Exception: {str(e)}"
+            return False
+    
+    def test_error_handling(self):
+        """Test with invalid data to ensure proper error responses"""
+        print("\n=== Testing Error Handling ===")
+        try:
+            error_tests = []
+            
+            # Test 1: Invalid JSON for track-click
+            try:
+                response = self.session.post(f"{self.base_url}/track-click", data="invalid json")
+                error_tests.append(("Invalid JSON", response.status_code >= 400))
+            except:
+                error_tests.append(("Invalid JSON", True))
+            
+            # Test 2: Missing content-type for track-click
+            try:
+                response = self.session.post(f"{self.base_url}/track-click", data='{"test": "data"}')
+                error_tests.append(("Missing content-type", response.status_code >= 400))
+            except:
+                error_tests.append(("Missing content-type", True))
+            
+            # Test 3: Invalid endpoint
+            try:
+                response = self.session.get(f"{self.base_url}/nonexistent")
+                error_tests.append(("Invalid endpoint", response.status_code == 404))
+            except:
+                error_tests.append(("Invalid endpoint", True))
+            
+            # Test 4: Invalid HTTP method
+            try:
+                response = self.session.delete(f"{self.base_url}/")
+                error_tests.append(("Invalid method", response.status_code == 405))
+            except:
+                error_tests.append(("Invalid method", True))
+            
+            passed_tests = sum(1 for _, passed in error_tests if passed)
+            total_tests = len(error_tests)
+            
+            print(f"Error handling tests passed: {passed_tests}/{total_tests}")
+            for test_name, passed in error_tests:
+                print(f"  {test_name}: {'✓' if passed else '✗'}")
+            
+            if passed_tests >= total_tests * 0.75:  # At least 75% should pass
+                self.test_results["error_handling"]["passed"] = True
+                self.test_results["error_handling"]["details"] = f"Error handling good - {passed_tests}/{total_tests} tests passed"
                 return True
             else:
-                print(f"❌ Unexpected affiliate link: {data.get('affiliate_link')}")
+                self.test_results["error_handling"]["details"] = f"Error handling insufficient - only {passed_tests}/{total_tests} tests passed"
                 return False
-        else:
-            print(f"❌ Analytics failed with status {response.status_code}")
-            print(f"Response: {response.text}")
+                
+        except Exception as e:
+            self.test_results["error_handling"]["details"] = f"Exception: {str(e)}"
             return False
-            
-    except requests.exceptions.RequestException as e:
-        print(f"❌ Analytics failed with error: {e}")
-        return False
-
-def test_database_connectivity():
-    """Test database connectivity by creating and retrieving data"""
-    print("\n🗄️ Testing Database Connectivity...")
     
-    # First, track a click to test database write
-    test_data = {
-        "user_agent": "TestAgent/1.0 (Database Connectivity Test)",
-        "ip_address": "127.0.0.1",
-        "referrer": "https://test.madmaxworld.com"
-    }
-    
-    try:
-        # Test write operation
-        write_response = requests.post(
-            f"{API_BASE}/track-click", 
-            json=test_data,
-            headers={"Content-Type": "application/json"},
-            timeout=10
-        )
+    def run_all_tests(self):
+        """Run all tests in sequence"""
+        print("=" * 60)
+        print("InfoWars Dual Tunnel Portal Backend API Test Suite")
+        print("=" * 60)
         
-        if write_response.status_code != 200:
-            print(f"❌ Database write test failed: {write_response.status_code}")
-            return False
+        # Run tests in logical order
+        tests = [
+            ("Health Check", self.test_health_check),
+            ("Click Tracking (banned_video)", lambda: self.test_click_tracking("banned_video")),
+            ("Click Tracking (alex_jones_store)", lambda: self.test_click_tracking("alex_jones_store")),
+            ("Analytics", self.test_analytics),
+            ("Database Persistence", self.test_database_persistence),
+            ("Performance", self.test_performance),
+            ("Error Handling", self.test_error_handling)
+        ]
         
-        # Wait a moment for data to be written
-        time.sleep(1)
+        results = {}
+        for test_name, test_func in tests:
+            try:
+                results[test_name] = test_func()
+            except Exception as e:
+                print(f"Test {test_name} failed with exception: {e}")
+                results[test_name] = False
         
-        # Test read operation
-        read_response = requests.get(f"{API_BASE}/analytics", timeout=10)
+        # Print summary
+        print("\n" + "=" * 60)
+        print("TEST SUMMARY")
+        print("=" * 60)
         
-        if read_response.status_code != 200:
-            print(f"❌ Database read test failed: {read_response.status_code}")
-            return False
+        passed = 0
+        total = len(results)
         
-        analytics_data = read_response.json()
+        for test_name, passed_test in results.items():
+            status = "✓ PASS" if passed_test else "✗ FAIL"
+            print(f"{test_name:<30} {status}")
+            if passed_test:
+                passed += 1
         
-        # Verify we can read data (total_clicks should be > 0 if write worked)
-        if analytics_data.get("total_clicks", 0) >= 0:
-            print("✅ Database connectivity passed - write and read operations successful")
-            return True
-        else:
-            print("❌ Database read operation returned unexpected data")
-            return False
-            
-    except requests.exceptions.RequestException as e:
-        print(f"❌ Database connectivity test failed with error: {e}")
-        return False
-
-def run_all_tests():
-    """Run all backend tests"""
-    print("🚀 Starting Mad Max World Affiliate Portal Backend Tests")
-    print("=" * 60)
-    
-    test_results = {
-        "health_check": test_health_check(),
-        "track_click": test_track_click(),
-        "analytics": test_analytics(),
-        "database_connectivity": test_database_connectivity()
-    }
-    
-    print("\n" + "=" * 60)
-    print("📋 TEST SUMMARY")
-    print("=" * 60)
-    
-    passed = 0
-    total = len(test_results)
-    
-    for test_name, result in test_results.items():
-        status = "✅ PASSED" if result else "❌ FAILED"
-        print(f"{test_name.replace('_', ' ').title()}: {status}")
-        if result:
-            passed += 1
-    
-    print(f"\nOverall: {passed}/{total} tests passed")
-    
-    if passed == total:
-        print("🎉 All backend tests passed! Mad Max World affiliate portal is working correctly.")
-        return True
-    else:
-        print("⚠️ Some tests failed. Please check the backend implementation.")
-        return False
+        print(f"\nOverall: {passed}/{total} tests passed ({passed/total:.1%})")
+        
+        # Print detailed results
+        print("\n" + "=" * 60)
+        print("DETAILED RESULTS")
+        print("=" * 60)
+        
+        for test_key, result in self.test_results.items():
+            test_name = test_key.replace("_", " ").title()
+            status = "PASS" if result["passed"] else "FAIL"
+            print(f"\n{test_name}: {status}")
+            print(f"Details: {result['details']}")
+        
+        return self.test_results
 
 if __name__ == "__main__":
-    success = run_all_tests()
-    sys.exit(0 if success else 1)
+    tester = InfoWarsPortalTester()
+    results = tester.run_all_tests()
+    
+    # Exit with error code if any critical tests failed
+    critical_tests = ["health_check", "click_tracking_banned_video", "click_tracking_alex_jones_store", "analytics"]
+    critical_failures = [test for test in critical_tests if not results[test]["passed"]]
+    
+    if critical_failures:
+        print(f"\nCRITICAL FAILURES: {critical_failures}")
+        sys.exit(1)
+    else:
+        print("\nAll critical tests passed!")
+        sys.exit(0)
