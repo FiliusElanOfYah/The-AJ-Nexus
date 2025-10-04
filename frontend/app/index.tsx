@@ -190,7 +190,7 @@ const styles = StyleSheet.create({
     color: '#CC0000',
     letterSpacing: 3,
     textAlign: 'center',
-    marginBottom: BLACK_DOT_SPACING, // Small spacing before logo
+    marginBottom: GREEN_X_SPACING, // Green X: Header to logo spacing
     textShadowColor: 'rgba(204, 0, 0, 0.6)',
     textShadowOffset: { width: 0, height: 2 },
     textShadowRadius: 8,
