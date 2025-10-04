@@ -79,18 +79,21 @@ export default function Index() {
       <StatusBar barStyle="light-content" backgroundColor="#0a1a47" />
       
       <View style={styles.content}>
-        {/* Top Chef's Hat Section - TRUTH ABOVE POLLS */}
+        {/* Top T-Shaped Section - Self-Contained */}
         <View style={styles.topSection}>
           <TouchableOpacity 
             style={[
-              styles.topClickableArea,
-              isRedirectingTop && styles.topClickableAreaActive
+              styles.topTShape,
+              isRedirectingTop && styles.topTShapeActive
             ]}
             onPress={openTopLink}
             activeOpacity={0.7}
             disabled={isRedirectingTop}
           >
+            {/* Header at TOP of T-shape */}
             <Text style={styles.topHeaderText}>TRUTH ABOVE POLLS</Text>
+            
+            {/* Logo in vertical stem of T */}
             <View style={styles.topLogoContainer}>
               <Image 
                 source={require('../assets/images/infowars-logo.jpg')} 
@@ -98,6 +101,7 @@ export default function Index() {
                 resizeMode="contain"
               />
             </View>
+            
             {isRedirectingTop && (
               <View style={styles.loadingOverlay}>
                 <View style={styles.loadingDot} />
@@ -107,18 +111,21 @@ export default function Index() {
           </TouchableOpacity>
         </View>
 
-        {/* Bottom T-Shaped Section - NUTRITIONAL WHOLES */}
+        {/* Bottom T-Shaped Section - Self-Contained */}
         <View style={styles.bottomSection}>
           <TouchableOpacity 
             style={[
-              styles.bottomClickableArea,
-              isRedirectingBottom && styles.bottomClickableAreaActive
+              styles.bottomTShape,
+              isRedirectingBottom && styles.bottomTShapeActive
             ]}
             onPress={openBottomLink}
             activeOpacity={0.7}
             disabled={isRedirectingBottom}
           >
+            {/* Header at TOP of T-shape */}
             <Text style={styles.bottomHeaderText}>NUTRITIONAL WHOLES</Text>
+            
+            {/* Logo in vertical stem of T */}
             <View style={styles.bottomLogoContainer}>
               <Image 
                 source={require('../assets/images/vip-club-logo.png')} 
@@ -126,6 +133,7 @@ export default function Index() {
                 resizeMode="contain"
               />
             </View>
+            
             {isRedirectingBottom && (
               <View style={styles.loadingOverlayBottom}>
                 <View style={styles.loadingDot} />
