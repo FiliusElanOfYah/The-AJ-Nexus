@@ -418,8 +418,8 @@ const styles = StyleSheet.create({
   // INFOWARS STORE LINK SECTION
   infowarsLinkSection: {
     position: 'absolute',
-    // 2/3 from bottom logo to window bottom (moved up to be more visible)
-    top: height * 0.85,
+    // Halfway between bottom of VIP Club logo and window edge
+    top: height * 0.91,
     width: '100%',
     alignItems: 'center',
   },
