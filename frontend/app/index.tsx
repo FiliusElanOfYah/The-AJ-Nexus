@@ -23,6 +23,31 @@ const { height, width } = Dimensions.get('window');
 export default function Index() {
   const [isRedirectingTop, setIsRedirectingTop] = useState(false);
   const [isRedirectingBottom, setIsRedirectingBottom] = useState(false);
+  const [isConnected, setIsConnected] = useState(true);
+  const [appLaunches, setAppLaunches] = useState(0);
+
+  // Connection monitoring
+  useEffect(() => {
+    const unsubscribe = NetInfo.addEventListener(state => {
+      setIsConnected(state.isConnected ?? false);
+    });
+    return unsubscribe;
+  }, []);
+
+  // App launch counter for performance tracking
+  useEffect(() => {
+    const trackAppLaunch = async () => {
+      try {
+        const launches = await AsyncStorage.getItem('appLaunches');
+        const count = launches ? parseInt(launches) + 1 : 1;
+        await AsyncStorage.setItem('appLaunches', count.toString());
+        setAppLaunches(count);
+      } catch (error) {
+        console.log('Error tracking launches:', error);
+      }
+    };
+    trackAppLaunch();
+  }, []);
 
   const handlePress = async (url: string, linkType: 'top' | 'bottom') => {
     // Haptic feedback
