@@ -632,11 +632,11 @@ const styles = StyleSheet.create({
     maxHeight: 50, // Prevent extending beyond screen
   },
   infowarsLinkText: {
-    fontSize: width > 768 ? 28 : 22,
+    fontSize: width > 768 ? 28 : (width < 400 ? 18 : 22),
     fontFamily: Platform.OS === 'ios' ? 'Times New Roman' : 'serif',
     fontWeight: 'bold',
     color: '#CC0000', // Same red as headers
-    letterSpacing: 3,
+    letterSpacing: width < 400 ? 1 : 3,
     textAlign: 'center',
     textShadowColor: 'rgba(204, 0, 0, 0.6)',
     textShadowOffset: { width: 0, height: 2 },
