@@ -580,8 +580,10 @@ const styles = StyleSheet.create({
   // BOTTOM SECTION - Fine-tuned positioning (moved back down halfway)
   bottomSection: {
     position: 'absolute',
-    // Split the difference - moved back down by half the previous adjustment
-    top: YELLOW_X_SPACING + 35 + GREEN_X_SPACING + 140 + (PURPLE_X_SPACING * 0.835),
+    // Responsive positioning for better small screen support
+    top: height < 700 ? 
+      YELLOW_X_SPACING + 35 + GREEN_X_SPACING + 120 + (PURPLE_X_SPACING * 0.7) :
+      YELLOW_X_SPACING + 35 + GREEN_X_SPACING + 140 + (PURPLE_X_SPACING * 0.835),
     width: '100%',
     alignItems: 'center',
   },
